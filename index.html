@@ -35,269 +35,321 @@
       await OneSignal.Notifications.setDefaultUrl("https://office212.github.io/rabbi_zish_kohn/");
     });
   </script>
-  <meta name="theme-color" content="#0a3442">
+  <meta name="theme-color" content="#0c3d4c">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
 
   <style>
-    /* ---------- Design tokens (palette drawn from the MC Staten Island logo) ---------- */
+    /* ============ Tokens — paper, ink and the teal of the MC logo ============ */
     :root {
-      --bg: #f4f1ea; --surface: #ffffff; --surface-2: #f8f6f0;
-      --ink: #10262e; --muted: #5f7178; --line: #e4dfd3;
-      --accent: #0f6f8c; --accent-strong: #0b556c; --accent-soft: #e2f1f5; --on-accent: #ffffff;
-      --gold: #a86a12; --gold-soft: #fbf0d9;
-      --fav: #e11d48; --fav-soft: #ffe4ea;
-      --ok: #0b8a5d; --ok-soft: #dcf5e9;
-      --hero: linear-gradient(155deg, #082b37 0%, #0c5168 55%, #1487a5 100%);
-      --shadow-sm: 0 1px 2px rgba(16, 38, 46, 0.06), 0 2px 8px rgba(16, 38, 46, 0.04);
-      --shadow-md: 0 2px 4px rgba(16, 38, 46, 0.05), 0 12px 32px rgba(16, 38, 46, 0.09);
-      --radius: 20px; --radius-sm: 12px;
-      --font-body: 'Inter', 'Heebo', system-ui, sans-serif;
-      --font-display: 'Frank Ruhl Libre', 'Times New Roman', serif;
+      --paper: #f5f1e8; --surface: #fffdf9; --sunken: #ede8dc;
+      --ink: #152328; --ink-2: #3f5056; --muted: #63737a; --rule: #dbd4c4;
+      --teal: #166e8a; --teal-deep: #0c3d4c; --teal-tint: #e2eef1; --on-teal: #ffffff;
+      --brass: #8f5f14; --brass-tint: #f3e8d0;
+      --rose: #c2334c; --rose-tint: #fae3e7;
+      --green: #1b7551; --green-tint: #dff1e8;
+      --mast: #0c3d4c;
+      --lift: 0 1px 0 rgba(21, 35, 40, 0.04), 0 10px 30px -12px rgba(21, 35, 40, 0.18);
+      --r-card: 14px; --r-ctl: 10px;
+      --sans: 'Inter', 'Heebo', system-ui, sans-serif;
+      --serif: 'Frank Ruhl Libre', 'Times New Roman', serif;
+      --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='18' viewBox='0 0 96 18'%3E%3Cpath d='M0 9c12-8 36-8 48 0s36 8 48 0' fill='none' stroke='%23ffffff' stroke-opacity='.2' stroke-width='1.2'/%3E%3C/svg%3E");
     }
     body.dark-mode {
-      --bg: #06171d; --surface: #0d242d; --surface-2: #0a1d25;
-      --ink: #e9f1f2; --muted: #8ea5ac; --line: #1a3742;
-      --accent: #4cc3de; --accent-strong: #86dbee; --accent-soft: #11333e; --on-accent: #04202a;
-      --gold: #e8b85a; --gold-soft: #2f2710;
-      --fav: #fb7185; --fav-soft: #3a1620;
-      --ok: #34d399; --ok-soft: #0e2f26;
-      --hero: linear-gradient(155deg, #04151b 0%, #082f3c 55%, #0c5168 100%);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --paper: #0a1517; --surface: #101e21; --sunken: #0c191c;
+      --ink: #ece7da; --ink-2: #c3cbc8; --muted: #8b9b9d; --rule: #213337;
+      --teal: #62c1d9; --teal-deep: #0a2a34; --teal-tint: #14313a; --on-teal: #06222b;
+      --brass: #d9ad5c; --brass-tint: #2b2412;
+      --rose: #f0728a; --rose-tint: #37161e;
+      --green: #56cc9f; --green-tint: #102c23;
+      --mast: #081f27;
+      --lift: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
     }
 
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
-    body { margin: 0; font-family: var(--font-body); background: var(--bg); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
-    button, input, textarea { font-family: inherit; color: inherit; }
+    body { margin: 0; font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    button, input, textarea { font: inherit; color: inherit; }
     button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-    .ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .wrap { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    h1, h2, h3 { margin: 0; }
+    :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+    .ic { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .eyebrow { font-size: 0.69rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--brass); }
+    [dir="rtl"] .eyebrow { letter-spacing: 0.01em; font-size: 0.76rem; }
+    .num { font-variant-numeric: tabular-nums; }
+    /* The OneSignal floating bell duplicates (and used to cover) our own Alerts button. */
+    #onesignal-bell-container { display: none !important; }
 
-    /* ---------- Hero ---------- */
-    .hero { background: var(--hero); color: #fff; position: relative; padding: 28px 0 64px; }
-    .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(600px 260px at 85% -10%, rgba(255, 255, 255, 0.16), transparent 70%); pointer-events: none; }
-    .hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 44px; display: block; pointer-events: none; }
-    .hero-wave .w1 { fill: rgba(255, 255, 255, 0.12); }
-    .hero-wave .w2 { fill: var(--bg); transition: fill 0.3s; }
-    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: relative; }
-    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .brand-logo { width: 56px; height: 56px; border-radius: 16px; background: #fff; flex: none; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
-    h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 4.5vw, 2.2rem); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
-    .sub { font-size: 0.9rem; color: rgba(255, 255, 255, 0.78); margin-top: 4px; }
+    /* ============ Masthead ============ */
+    .mast { background: var(--mast); color: #fff; position: relative; }
+    .mast::after { content: ""; position: absolute; inset: auto 0 0 0; height: 56px; background: var(--wave) 0 0 / 96px 18px; -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); pointer-events: none; }
+    .mast-in { display: flex; align-items: center; gap: 20px; padding-top: 18px; padding-bottom: 18px; position: relative; z-index: 1; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; flex: 1; }
+    .brand-logo { width: 46px; height: 46px; border-radius: 11px; background: #fff; flex: none; }
+    .brand-text { min-width: 0; }
+    h1 { font-family: var(--serif); font-weight: 700; font-size: 1.5rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sub { font-size: 0.8rem; color: rgba(255, 255, 255, 0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
 
-    .lang-switcher { display: inline-flex; flex: none; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 99px; padding: 3px; gap: 2px; }
-    .lang-opt { border: none; background: transparent; color: rgba(255, 255, 255, 0.8); font-weight: 600; font-size: 0.8rem; padding: 7px 14px; border-radius: 99px; transition: 0.2s; white-space: nowrap; }
+    .lang-switcher { display: inline-flex; flex: none; border: 1px solid rgba(255, 255, 255, 0.24); border-radius: 9px; padding: 2px; }
+    .lang-opt { border: none; background: transparent; color: rgba(255, 255, 255, 0.72); font-weight: 600; font-size: 0.78rem; padding: 6px 11px; border-radius: 6px; white-space: nowrap; }
+    .lang-opt.active { background: #f5f1e8; color: #0c3d4c; }
     .l-short { display: none; }
-    .lang-opt.active { background: #fff; color: #0b556c; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
 
-    .header-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; position: relative; }
-    .nav-btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 99px; font-size: 0.82rem; font-weight: 600; padding: 9px 16px; background: rgba(255, 255, 255, 0.12); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); transition: background 0.2s, transform 0.1s; }
-    .nav-btn:hover { background: rgba(255, 255, 255, 0.22); }
-    .nav-btn.resume-btn { background: #fff; color: #0b556c; border-color: #fff; }
-    .nav-btn.autoplay-btn.active { background: rgba(110, 231, 183, 0.22); border-color: rgba(110, 231, 183, 0.6); color: #d1fae5; }
-    .nav-btn:active, .tool-btn:active, .dm-btn:active, .speed-btn:active, .fav-filter-btn:active, .btn:active { transform: scale(0.96); }
+    .nav { display: flex; gap: 2px; flex: none; }
+    .nav-btn { display: inline-flex; align-items: center; gap: 8px; border: none; background: transparent; color: rgba(255, 255, 255, 0.82); font-size: 0.84rem; font-weight: 500; padding: 9px 12px; border-radius: var(--r-ctl); position: relative; transition: background 0.15s, color 0.15s; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .nav-btn.is-on { color: #ffe2a6; }
+    .nav-btn.is-on .ic-fillable { fill: currentColor; }
+    .nav-btn.resume-btn { background: #f5f1e8; color: #0c3d4c; font-weight: 600; margin-inline-end: 6px; }
+    .nav-btn.resume-btn:hover { background: #fff; }
+    .nav-btn.resume-btn .ic { fill: currentColor; stroke-width: 0; }
 
-    /* ---------- Layout ---------- */
-    main.wrap { padding-top: 8px; padding-bottom: 24px; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    /* ============ Layout ============ */
+    main.wrap { padding-top: 28px; padding-bottom: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); }
     .col-main > * + * { margin-top: 20px; }
 
-    /* ---------- Player ---------- */
-    .player-card { overflow: hidden; box-shadow: var(--shadow-md); }
-    .skeleton { aspect-ratio: 16/9; background: linear-gradient(100deg, var(--line) 20%, var(--surface-2) 40%, var(--line) 60%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+    /* ============ Player ============ */
+    .player-card { overflow: hidden; box-shadow: var(--lift); }
+    .skeleton { aspect-ratio: 16/9; background: linear-gradient(100deg, var(--sunken) 20%, var(--surface) 40%, var(--sunken) 60%) 0 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
     @keyframes shimmer { to { background-position: -200% 0; } }
-    .video-container { width: 100%; position: relative; padding-top: 56.25%; background: #000; }
+    .video-container { position: relative; padding-top: 56.25%; background: #000; }
     .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
 
-    .player-header { padding: 18px 20px 16px; }
-    .player-title { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin: 0 0 12px; line-height: 1.3; text-wrap: balance; }
-    .player-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .meta-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .badge-main { background: var(--gold-soft); color: var(--gold); padding: 4px 10px; border-radius: 99px; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-    #player-date { font-size: 0.82rem; color: var(--muted); }
-    .btn { display: inline-flex; align-items: center; gap: 8px; border: none; border-radius: 99px; font-weight: 600; font-size: 0.85rem; padding: 10px 18px; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
-    .btn-soft { background: var(--accent-soft); color: var(--accent-strong); }
-    .btn-primary { background: var(--accent); color: var(--on-accent); }
-    .btn-primary:hover { background: var(--accent-strong); }
-    .share-wrap { position: relative; flex: none; }
-    .share-dropdown { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow-md); display: none; flex-direction: column; min-width: 220px; z-index: 1000; padding: 6px; }
+    .player-header { padding: 20px 22px 18px; }
+    .player-title { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; line-height: 1.22; margin: 6px 0 6px; text-wrap: balance; }
+    .player-date { font-size: 0.86rem; color: var(--muted); }
+    .player-actions { display: flex; align-items: center; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: var(--r-ctl); font-weight: 600; font-size: 0.85rem; padding: 9px 14px; white-space: nowrap; transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s; }
+    .btn:hover { border-color: var(--teal); color: var(--teal); }
+    .btn:active, .nav-btn:active, .seg button:active, .dm-btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--teal); border-color: var(--teal); color: var(--on-teal); }
+    .btn-primary:hover { background: var(--teal-deep); border-color: var(--teal-deep); color: #fff; }
+    body.dark-mode .btn-primary:hover { background: #8fd6e8; border-color: #8fd6e8; color: var(--on-teal); }
+    .btn.is-done { background: var(--green-tint); border-color: transparent; color: var(--green); }
+    .btn-icon { width: 40px; padding: 9px 0; font-size: 1rem; }
+    .btn-icon.active { color: var(--rose); border-color: transparent; background: var(--rose-tint); }
+    .btn-icon.active .ic { fill: currentColor; }
+    .share-wrap { position: relative; }
+    .share-dropdown { position: absolute; top: calc(100% + 6px); inset-inline-start: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--lift); display: none; flex-direction: column; min-width: 230px; z-index: 50; padding: 5px; }
     .share-dropdown.active { display: flex; }
-    .share-option { display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 11px 12px; text-align: start; font-size: 0.87rem; font-weight: 500; color: var(--ink); border-radius: 10px; width: 100%; }
-    .share-option:hover { background: var(--surface-2); }
-    .share-option .ic { color: var(--accent); }
+    .share-option { display: flex; align-items: center; gap: 11px; background: none; border: none; padding: 10px 11px; text-align: start; font-size: 0.87rem; font-weight: 500; border-radius: 8px; width: 100%; }
+    .share-option:hover { background: var(--sunken); }
+    .share-option .ic { color: var(--teal); }
 
-    .speed-row { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--line); }
-    .speed-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-    .speed-btns { display: inline-flex; background: var(--surface-2); border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; }
-    .speed-btn { background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; border: none; font-variant-numeric: tabular-nums; transition: 0.2s; }
-    .speed-btn.active { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-sm); }
+    .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: var(--r-ctl); padding: 2px; background: var(--sunken); }
+    .seg button { background: transparent; border: none; color: var(--muted); padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(21, 35, 40, 0.14); }
+    .speed { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+    .speed-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
 
-    .notes-section { padding: 16px 20px 20px; background: var(--surface-2); border-top: 1px solid var(--line); }
-    .notes-actions { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    .tool-btn { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; background: var(--surface); border: 1px solid var(--line); color: var(--ink); transition: 0.2s; }
-    .tool-btn:hover { border-color: var(--accent); color: var(--accent-strong); }
-    .tool-btn .ic { color: var(--muted); }
-    .tool-btn:hover .ic { color: inherit; }
-    .tool-btn.primary { background: var(--accent-soft); border-color: transparent; color: var(--accent-strong); }
-    .tool-btn.primary .ic { color: inherit; }
-    .tool-btn.is-done { background: var(--ok-soft); border-color: transparent; color: var(--ok); }
-    .tool-btn.is-done .ic { color: inherit; }
-    .notes-input, .notes-display { width: 100%; min-height: 120px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); font-size: 0.95rem; background: var(--surface); color: var(--ink); line-height: 1.65; display: block; resize: vertical; text-align: start; }
-    .notes-input:focus, #email-input:focus, #search-input:focus, #quote-text:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
-    .notes-input::placeholder, #email-input::placeholder, #search-input::placeholder, #quote-text::placeholder { color: var(--muted); opacity: 0.8; }
-    .notes-display { display: none; white-space: pre-wrap; }
-    .ts-link { color: var(--accent-strong); font-weight: 600; cursor: pointer; background: var(--accent-soft); padding: 1px 6px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+    .notes { border-top: 1px solid var(--rule); padding: 16px 22px 22px; background: var(--sunken); }
+    .notes-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .notes-head h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; }
+    .save-state { font-size: 0.74rem; color: var(--green); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; opacity: 0; transition: opacity 0.3s; }
+    .save-state.show { opacity: 1; }
+    .notes-tools { margin-inline-start: auto; display: flex; gap: 4px; flex-wrap: wrap; }
+    .tool-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; background: transparent; border: none; color: var(--ink-2); transition: background 0.15s, color 0.15s; }
+    .tool-btn:hover { background: var(--surface); color: var(--teal); }
+    .tool-btn.accent { color: var(--brass); }
+    .notes-input, .notes-display { width: 100%; min-height: 132px; padding: 14px 16px; border-radius: var(--r-ctl); border: 1px solid var(--rule); font-size: 0.96rem; background: var(--surface); color: var(--ink); line-height: 1.7; display: block; resize: vertical; text-align: start; }
+    .notes-display { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .notes-display.is-empty { color: var(--muted); }
+    input:focus, textarea:focus { outline: none; border-color: var(--teal) !important; box-shadow: 0 0 0 3px var(--teal-tint); }
+    ::placeholder { color: var(--muted); opacity: 0.85; }
+    .ts-link { color: var(--teal); font-weight: 600; cursor: pointer; background: var(--teal-tint); padding: 1px 6px; border-radius: 5px; font-variant-numeric: tabular-nums; }
 
-    /* ---------- Email card ---------- */
-    .email-card { padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; }
-    .email-icon { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-strong); display: flex; align-items: center; justify-content: center; flex: none; font-size: 1.1rem; }
-    .email-body { flex: 1; min-width: 0; }
-    .email-title { font-weight: 700; font-size: 1rem; }
-    .email-sub { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
-    .email-row { display: flex; gap: 8px; margin-top: 12px; }
-    #email-input { flex: 1; min-width: 0; padding: 10px 16px; border-radius: 99px; border: 1px solid var(--line); font-size: 0.9rem; background: var(--surface-2); }
+    /* ============ Email ============ */
+    .email-card { padding: 20px 22px; display: flex; gap: 14px 28px; align-items: center; justify-content: space-between; }
+    .email-title { font-family: var(--serif); font-weight: 700; font-size: 1.15rem; }
+    .email-sub { font-size: 0.86rem; color: var(--muted); }
+    .email-row { display: flex; gap: 8px; flex: 0 1 380px; min-width: 0; }
+    #email-input { flex: 1; min-width: 0; padding: 9px 14px; border-radius: var(--r-ctl); border: 1px solid var(--rule); font-size: 0.9rem; background: var(--paper); }
 
-    /* ---------- List ---------- */
-    .section-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin: 0 0 12px; display: flex; align-items: baseline; gap: 10px; }
-    .count { font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; font-variant-numeric: tabular-nums; }
-    .count:empty { display: none; }
-    .list-header { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
-    .search-wrapper { position: relative; flex: 1; min-width: 0; }
-    #search-input { width: 100%; padding: 12px 16px; padding-inline-start: 44px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); font-size: 0.92rem; box-shadow: var(--shadow-sm); -webkit-appearance: none; appearance: none; }
-    .search-icon { position: absolute; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; pointer-events: none; }
-    .fav-filter-btn { display: inline-flex; align-items: center; gap: 7px; padding: 11px 16px; border-radius: 99px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); font-weight: 600; font-size: 0.85rem; box-shadow: var(--shadow-sm); transition: 0.2s; flex: none; }
-    .fav-filter-btn.active { background: var(--fav-soft); color: var(--fav); border-color: transparent; }
-    .fav-filter-btn.active .ic { fill: currentColor; }
+    /* ============ List ============ */
+    .list-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+    .section-title { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; }
+    .count { font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .search-wrapper { position: relative; margin-bottom: 10px; }
+    #search-input { width: 100%; padding: 11px 14px; padding-inline-start: 42px; border-radius: var(--r-ctl); border: 1px solid var(--rule); background: var(--surface); font-size: 0.92rem; -webkit-appearance: none; appearance: none; }
+    .search-icon { position: absolute; inset-inline-start: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); display: flex; pointer-events: none; }
+    .filters { display: flex; margin-bottom: 14px; }
+    .filters .seg { width: 100%; }
+    .filters .seg button { flex: 1; padding: 8px 6px; }
 
-    .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
-    .item { display: flex; gap: 14px; padding: 10px; background: var(--surface); border-radius: 16px; border: 1px solid var(--line); align-items: center; cursor: pointer; position: relative; transition: border-color 0.2s, box-shadow 0.2s, transform 0.1s; }
-    .item:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
-    .item:active { transform: scale(0.985); }
-    .item.active { border-color: var(--accent); background: var(--accent-soft); }
-    .item-thumb { flex: 0 0 118px; border-radius: 10px; overflow: hidden; position: relative; aspect-ratio: 16/9; background: var(--line); }
+    .list { list-style: none; margin: 0; padding: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); overflow: hidden; }
+    .list:empty { display: none; }
+    .item { display: flex; gap: 14px; padding: 12px 14px; align-items: center; cursor: pointer; position: relative; transition: background 0.15s; }
+    .item + .item { border-top: 1px solid var(--rule); }
+    .item:hover { background: var(--sunken); }
+    .item.active { background: var(--teal-tint); }
+    .item.active::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 3px; background: var(--teal); }
+    .item-thumb { flex: 0 0 104px; border-radius: 7px; overflow: hidden; position: relative; aspect-ratio: 16/9; background: var(--sunken); }
     .item-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .thumb-dur { position: absolute; bottom: 6px; inset-inline-end: 6px; background: rgba(0, 0, 0, 0.78); color: #fff; font-size: 0.66rem; font-weight: 600; padding: 1px 6px; border-radius: 5px; font-variant-numeric: tabular-nums; }
-    .completed-icon { position: absolute; top: 6px; inset-inline-start: 6px; background: var(--ok); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.9); }
-    .completed-icon .ic { stroke-width: 3.5; }
-    .item-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255, 255, 255, 0.35); }
-    .item-progress-fill { height: 100%; background: var(--gold); width: 0%; transition: width 0.3s; }
-    body.dark-mode .item-progress-fill { background: #f5c869; }
+    .thumb-done { position: absolute; inset: 0; background: rgba(12, 61, 76, 0.62); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .thumb-done .ic { stroke-width: 2.4; }
+    .item-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(0, 0, 0, 0.45); }
+    .item-progress-fill { height: 100%; background: #e8b85a; width: 0%; transition: width 0.3s; }
     .item-body { flex: 1; min-width: 0; }
-    .item-title { font-weight: 600; font-size: 0.93rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .item-date { font-size: 0.78rem; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .new-badge { background: var(--gold); color: #fff; padding: 1px 7px; border-radius: 99px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.05em; }
-    body.dark-mode .new-badge { color: #2a1d00; }
-    .now-playing { color: var(--accent-strong); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 11px; }
-    .eq i { width: 3px; background: currentColor; border-radius: 1px; animation: eq 1s ease-in-out infinite; }
-    .eq i:nth-child(1) { height: 60%; } .eq i:nth-child(2) { height: 100%; animation-delay: -0.35s; } .eq i:nth-child(3) { height: 40%; animation-delay: -0.7s; }
-    @keyframes eq { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
-    .eq i { transform-origin: bottom; }
-    .fav-btn { width: 40px; height: 40px; border-radius: 50%; background: transparent; border: none; color: var(--muted); display: flex; align-items: center; justify-content: center; flex: none; font-size: 1.1rem; opacity: 0.55; transition: 0.2s; }
-    .fav-btn:hover { background: var(--fav-soft); color: var(--fav); opacity: 1; }
-    .fav-btn.active { color: var(--fav); opacity: 1; }
+    .item-body .eyebrow { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .item-title { font-weight: 600; font-size: 0.95rem; line-height: 1.32; margin-top: 1px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-meta { font-size: 0.78rem; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; }
+    .new-badge { background: var(--brass); color: var(--surface); padding: 0 6px; border-radius: 4px; font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em; line-height: 1.6; }
+    .now-playing { color: var(--teal); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+    .eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+    .eq i { width: 2px; height: 100%; background: currentColor; transform-origin: bottom; animation: eq 1.1s ease-in-out infinite; }
+    .eq i:nth-child(2) { animation-delay: -0.4s; } .eq i:nth-child(3) { animation-delay: -0.75s; }
+    @keyframes eq { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+    .fav-btn { width: 38px; height: 38px; border-radius: 50%; background: transparent; border: none; color: var(--muted); display: flex; align-items: center; justify-content: center; flex: none; font-size: 1.05rem; opacity: 0.5; transition: 0.15s; }
+    .fav-btn:hover { background: var(--rose-tint); color: var(--rose); opacity: 1; }
+    .fav-btn.active { color: var(--rose); opacity: 1; }
     .fav-btn.active .ic { fill: currentColor; }
+    .empty-state { padding: 44px 20px; text-align: center; color: var(--muted); font-size: 0.92rem; }
+    .empty-state .ic { display: block; margin: 0 auto 10px; font-size: 1.5rem; opacity: 0.6; }
 
-    .empty-state { padding: 40px 20px; text-align: center; border: 1.5px dashed var(--line); border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); }
-    .empty-state-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--surface); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
-    .empty-state-text { font-weight: 500; }
-
-    /* ---------- Overlays ---------- */
-    .overlay { position: fixed; inset: 0; background: rgba(4, 18, 23, 0.7); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); padding: 20px; }
+    /* ============ Overlays ============ */
+    .overlay { position: fixed; inset: 0; background: rgba(6, 20, 24, 0.66); z-index: 10000; display: none; align-items: center; justify-content: center; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 20px; }
     .overlay.active { display: flex; }
-    .modal { background: var(--surface); width: 100%; max-width: 400px; border-radius: 24px; padding: 26px; position: relative; text-align: center; border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); animation: pop 0.22s ease-out; }
-    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
-    .modal h3 { font-family: var(--font-display); font-size: 1.35rem; margin: 0; }
-    .modal-close { position: absolute; top: 14px; inset-inline-end: 14px; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); border: none; color: var(--muted); display: flex; align-items: center; justify-content: center; }
-    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
-    .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 16px; padding: 14px 6px; }
-    .stat .ic { color: var(--gold); font-size: 1.2rem; }
-    .stat-num { font-family: var(--font-display); font-size: 1.9rem; font-weight: 700; line-height: 1.1; display: block; margin-top: 4px; font-variant-numeric: tabular-nums; }
-    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
-    #quote-text { width: 100%; height: 120px; margin-top: 16px; border-radius: 14px; padding: 12px 14px; border: 1px solid var(--line); background: var(--surface-2); resize: none; font-size: 0.95rem; }
-    .modal .btn-primary { width: 100%; justify-content: center; margin-top: 14px; padding: 13px; border-radius: 14px; }
+    .modal { background: var(--surface); width: 100%; max-width: 420px; border-radius: 18px; padding: 26px; position: relative; border: 1px solid var(--rule); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5); animation: rise 0.22s ease-out; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+    .modal h3 { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+    .modal-close { position: absolute; top: 16px; inset-inline-end: 16px; width: 34px; height: 34px; border-radius: 50%; background: var(--sunken); border: none; color: var(--ink-2); display: flex; align-items: center; justify-content: center; z-index: 2; }
 
-    #driving-mode { background: radial-gradient(circle at 50% 30%, #0c3a4a, #020b0e 70%); flex-direction: column; text-align: center; color: #fff; }
-    #dm-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.3; max-width: 520px; padding: 0 12px; text-wrap: balance; }
-    .dm-controls { display: flex; gap: 26px; align-items: center; justify-content: center; margin: 44px 0; direction: ltr; }
-    .dm-btn { width: 84px; height: 84px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.16); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
-    .dm-btn.play { width: 116px; height: 116px; background: #fff; color: #0b556c; border: none; box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08); }
-    .dm-exit { background: rgba(255, 255, 255, 0.12); color: #fff; padding: 13px 40px; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.2); font-weight: 600; font-size: 0.95rem; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 20px; border: 1px solid var(--rule); border-radius: 12px; }
+    .stat { padding: 16px 8px; text-align: center; }
+    .stat + .stat { border-inline-start: 1px solid var(--rule); }
+    .stat-num { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; line-height: 1; display: block; font-variant-numeric: tabular-nums; color: var(--teal); }
+    .stat-label { font-size: 0.72rem; color: var(--muted); font-weight: 500; display: block; margin-top: 6px; }
+    .stat-progress { margin-top: 20px; }
+    .stat-progress-text { font-size: 0.84rem; color: var(--ink-2); margin-bottom: 8px; }
+    .bar { height: 6px; border-radius: 3px; background: var(--sunken); overflow: hidden; }
+    .bar > i { display: block; height: 100%; background: var(--teal); border-radius: 3px; width: 0; transition: width 0.5s; }
 
-    #install-banner { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 32px)); background: var(--ink); color: var(--bg); padding: 12px 12px 12px 16px; border-radius: 18px; display: none; justify-content: space-between; align-items: center; gap: 12px; z-index: 9999; box-shadow: var(--shadow-md); }
-    [dir="rtl"] #install-banner { padding: 12px 16px 12px 12px; }
+    /* ---- Quote studio ---- */
+    .studio { max-width: 900px; padding: 0; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); overflow: hidden; max-height: calc(100dvh - 40px); }
+    .studio-stage { background: var(--sunken); padding: 28px; display: flex; align-items: center; justify-content: center; min-height: 0; border-inline-end: 1px solid var(--rule); background-image: radial-gradient(var(--rule) 1px, transparent 1px); background-size: 14px 14px; }
+    #quote-canvas { max-width: 100%; max-height: min(64vh, 560px); width: auto; height: auto; border-radius: 6px; box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.45); display: block; }
+    .studio-panel { padding: 26px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; min-height: 0; }
+    .studio-panel h3 { padding-inline-end: 40px; }
+    .field-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; }
+    [dir="rtl"] .field-label { letter-spacing: 0; font-size: 0.8rem; }
+    #quote-text { width: 100%; height: 118px; border-radius: var(--r-ctl); padding: 12px 14px; border: 1px solid var(--rule); background: var(--paper); resize: none; font-family: var(--serif); font-size: 1.08rem; line-height: 1.5; display: block; }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .swatch { border: 1px solid var(--rule); background: var(--surface); border-radius: var(--r-ctl); padding: 6px 6px 7px; font-size: 0.74rem; font-weight: 600; color: var(--ink-2); display: flex; flex-direction: column; gap: 6px; align-items: center; }
+    .swatch i { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 5/3; border-radius: 6px; font-family: var(--serif); font-style: normal; font-size: 1.3rem; font-weight: 900; line-height: 1; padding-top: 0.25em; }
+    .swatch.active { border-color: var(--teal); box-shadow: 0 0 0 2px var(--teal-tint); color: var(--ink); }
+    .studio-actions { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; margin-top: auto; }
+    .studio-actions .btn { padding: 12px 14px; }
+
+    /* ---- Audio mode ---- */
+    #driving-mode { background: #071d24; flex-direction: column; text-align: center; color: #fff; padding: 28px; backdrop-filter: none; }
+    #driving-mode::after { content: ""; position: absolute; inset: auto 0 0 0; height: 40%; background: var(--wave) 0 0 / 120px 22px; -webkit-mask-image: linear-gradient(to top, #000, transparent); mask-image: linear-gradient(to top, #000, transparent); opacity: 0.6; pointer-events: none; }
+    #driving-mode > * { position: relative; z-index: 1; }
+    #dm-eyebrow { color: #e8b85a; }
+    #dm-title { font-family: var(--serif); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 700; line-height: 1.25; max-width: 560px; margin-top: 10px; text-wrap: balance; }
+    .dm-progress { width: min(440px, 100%); margin-top: 36px; }
+    .dm-bar { height: 22px; display: flex; align-items: center; cursor: pointer; direction: ltr; }
+    .dm-bar .bar { flex: 1; background: rgba(255, 255, 255, 0.16); height: 4px; }
+    .dm-bar .bar > i { background: #f5f1e8; transition: width 0.2s linear; }
+    .dm-times { display: flex; justify-content: space-between; font-size: 0.78rem; color: rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; direction: ltr; }
+    .dm-controls { display: flex; gap: 28px; align-items: center; justify-content: center; margin: 34px 0 40px; direction: ltr; }
+    .dm-btn { width: 78px; height: 78px; border-radius: 50%; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); font-weight: 600; font-size: 1.02rem; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; }
+    .dm-btn.play { width: 112px; height: 112px; background: #f5f1e8; color: #0c3d4c; border: none; }
+    .dm-row { display: flex; gap: 10px; }
+    .dm-pill { background: transparent; color: #fff; padding: 11px 22px; border-radius: var(--r-ctl); border: 1px solid rgba(255, 255, 255, 0.28); font-weight: 600; font-size: 0.9rem; min-width: 84px; font-variant-numeric: tabular-nums; }
+
+    #install-banner { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(440px, calc(100% - 32px)); background: var(--ink); color: var(--paper); padding: 12px 14px; padding-inline-start: 18px; border-radius: 14px; display: none; justify-content: space-between; align-items: center; gap: 12px; z-index: 9999; box-shadow: var(--lift); }
     .install-title { font-weight: 700; font-size: 0.95rem; }
-    .install-sub { font-size: 0.8rem; opacity: 0.75; }
+    .install-sub { font-size: 0.8rem; opacity: 0.72; }
+    .install-actions { display: flex; align-items: center; gap: 4px; }
+    .install-x { background: none; border: none; color: inherit; opacity: 0.6; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; }
 
-    .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 10px); background: var(--ink); color: var(--bg); padding: 11px 22px; border-radius: 99px; font-weight: 600; font-size: 0.88rem; opacity: 0; transition: 0.3s; z-index: 10001; pointer-events: none; max-width: calc(100% - 32px); text-align: center; box-shadow: var(--shadow-md); }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 10px); background: var(--ink); color: var(--paper); padding: 10px 18px; border-radius: var(--r-ctl); font-weight: 500; font-size: 0.88rem; opacity: 0; transition: 0.25s; z-index: 10001; pointer-events: none; max-width: calc(100% - 32px); text-align: center; box-shadow: var(--lift); }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-    footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 28px 16px 40px; }
-    footer a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
+    footer { text-align: center; font-size: 0.82rem; color: var(--muted); padding: 28px 16px 44px; }
+    footer a { color: var(--teal); font-weight: 600; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
     .footer-wa { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; }
 
-    /* ---------- Desktop: two columns ---------- */
-    @media (min-width: 980px) {
-      .layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(340px, 1fr); gap: 28px; align-items: start; }
-      .col-side { position: sticky; top: 16px; display: flex; flex-direction: column; max-height: calc(100vh - 32px); }
-      .col-side .list { overflow-y: auto; padding: 2px; padding-inline-end: 6px; margin: -2px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-      .item-thumb { flex-basis: 104px; }
+    /* ============ Desktop ============ */
+    @media (min-width: 1000px) {
+      .layout { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(340px, 1fr); gap: 32px; align-items: start; }
+      .col-side { position: sticky; top: 20px; display: flex; flex-direction: column; max-height: calc(100vh - 40px); }
+      .col-side .list { overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+      .item-thumb { flex-basis: 96px; }
+    }
+    @media (max-width: 999px) {
+      .list-section { margin-top: 32px; }
+      .nav-btn span { display: none; }
+      .nav-btn.resume-btn span { display: inline; }
     }
 
-    /* ---------- Mobile: bottom tab bar ---------- */
-    @media (max-width: 640px) {
-      body { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    /* ============ Phone ============ */
+    @media (max-width: 680px) {
+      body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
       .wrap { padding: 0 16px; }
-      .hero { padding: 18px 0 50px; }
-      .brand-logo { width: 48px; height: 48px; border-radius: 14px; }
-      .sub { font-size: 0.78rem; }
-      .lang-opt { padding: 6px 11px; font-size: 0.75rem; }
+      .mast-in { padding-top: 14px; padding-bottom: 16px; gap: 12px; }
+      .brand-logo { width: 40px; height: 40px; border-radius: 10px; }
+      .brand { gap: 11px; }
+      h1 { font-size: 1.28rem; }
+      .sub { font-size: 0.74rem; }
       .l-full { display: none; } .l-short { display: inline; }
-      .hero-top { align-items: center; }
-      h1 { font-size: 1.45rem; }
 
-      .header-controls { position: fixed; bottom: 0; left: 0; right: 0; margin: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; z-index: 9990; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line); box-shadow: 0 -6px 24px rgba(16, 38, 46, 0.08); }
-      .nav-btn, .nav-btn:hover { flex-direction: column; gap: 3px; padding: 7px 2px 5px; border-radius: 12px; background: transparent; border: none; color: var(--muted); font-size: 0.66rem; font-weight: 600; min-width: 0; }
+      .nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 9990; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--rule); }
+      .nav-btn, .nav-btn:hover, .nav-btn.resume-btn, .nav-btn.resume-btn:hover { flex-direction: column; gap: 3px; padding: 8px 2px 6px; margin: 0; background: transparent; color: var(--muted); font-size: 0.66rem; font-weight: 500; min-width: 0; border-radius: 8px; }
+      .nav-btn span, .nav-btn.resume-btn span { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
       .nav-btn .ic { width: 22px; height: 22px; }
-      .nav-btn span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-      .nav-btn.resume-btn, .nav-btn.resume-btn:hover { background: transparent; color: var(--accent-strong); }
-      .nav-btn.resume-btn .ic { background: var(--accent); color: var(--on-accent); border-radius: 50%; padding: 5px; width: 30px; height: 30px; margin: -4px 0; fill: currentColor; }
-      .nav-btn.autoplay-btn.active { background: var(--ok-soft); color: var(--ok); }
+      .nav-btn.resume-btn { color: var(--teal); font-weight: 600; }
+      .nav-btn.is-on { color: var(--teal); font-weight: 600; }
+      .nav-btn.is-on::after { content: ""; position: absolute; top: 3px; left: 50%; width: 16px; height: 2px; margin-left: -8px; border-radius: 2px; background: var(--teal); }
 
-      main.wrap { padding-top: 4px; }
-      .player-card { margin: 0 -16px; border-radius: 0; border-left: none; border-right: none; }
-      .player-header { padding: 16px 16px 14px; }
-      .player-title { font-size: 1.22rem; }
-      .speed-row { padding: 10px 16px; }
-      .notes-section { padding: 14px 16px 18px; }
-      .list-section { margin-top: 24px; }
-      .email-icon { display: none; }
-      .item-thumb { flex-basis: 108px; }
-      .fav-btn { width: 36px; }
-      .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
-      #install-banner { bottom: calc(88px + env(safe-area-inset-bottom)); }
-      footer { padding-bottom: 24px; }
+      main.wrap { padding-top: 0; }
+      .mast::after { height: 30px; }
+      .player-card { margin: 0 -16px; border-radius: 0; border-left: none; border-right: none; border-top: none; box-shadow: none; }
+      .player-header { padding: 16px 16px 16px; }
+      .player-title { font-size: 1.34rem; }
+      .speed { margin-inline-start: 0; width: 100%; justify-content: space-between; padding-top: 14px; margin-top: 6px; border-top: 1px solid var(--rule); }
+      .notes { padding: 14px 16px 18px; }
+      .notes-tools { margin-inline-start: 0; width: 100%; justify-content: space-between; }
+      .tool-btn { padding: 7px 8px; }
+      .email-card { flex-direction: column; align-items: stretch; padding: 18px 16px; }
+      .email-row { flex: none; }
+      .list-section { margin-top: 28px; }
+      .item { padding: 11px 12px; gap: 12px; }
+      .item-thumb { flex-basis: 92px; }
+      .fav-btn { width: 34px; }
+
+      .overlay { padding: 0; align-items: flex-end; }
+      .modal { max-width: none; border-radius: 18px 18px 0 0; border-bottom: none; padding: 24px 20px calc(24px + env(safe-area-inset-bottom)); animation-name: sheet; }
+      @keyframes sheet { from { transform: translateY(40px); opacity: 0; } }
+      .studio { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); height: 100dvh; max-height: none; border-radius: 0; padding: 0; }
+      .studio-stage { padding: 52px 16px 14px; border-inline-end: none; border-bottom: 1px solid var(--rule); }
+      #quote-canvas { max-height: 34vh; }
+      .studio-panel { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); gap: 14px; }
+      .studio-panel h3 { display: none; }
+      #quote-text { height: 84px; }
+      #driving-mode { align-items: center; padding: 24px; }
+      .toast { bottom: calc(78px + env(safe-area-inset-bottom)); }
+      #install-banner { bottom: calc(76px + env(safe-area-inset-bottom)); }
+      footer { padding-bottom: 20px; }
     }
-    @media (min-width: 641px) and (max-width: 979px) { .list-section { margin-top: 28px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
+<script>(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||(!s&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark-mode');}catch(e){}})();</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V4M19 20v-11"/></symbol>
+  <symbol id="i-stats" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V4M19 20v-11"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
   <symbol id="i-skip" viewBox="0 0 24 24"><path d="M5 4.5v15l10-7.5zM19 5v14"/></symbol>
   <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path class="ic-fillable" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
   <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></symbol>
@@ -306,146 +358,184 @@
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.8"/><path d="m21 15-4.5-4.5L6 21"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 7H6a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h4V9M10 14c0 2.5-1.5 4-4 4M20 7h-4a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h4V9M20 14c0 2.5-1.5 4-4 4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m21 21-4.6-4.6"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
 </svg>
 
 <div id="install-banner">
   <div><div class="install-title" data-i18n="installTitle">Install App</div><div class="install-sub" data-i18n="installSub">For the best experience!</div></div>
-  <button onclick="installApp()" class="btn btn-primary"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="installBtn">Install</span></button>
+  <div class="install-actions">
+    <button onclick="installApp()" class="btn btn-primary"><span data-i18n="installBtn">Install</span></button>
+    <button onclick="dismissInstall()" class="install-x" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
 </div>
 
 <div id="driving-mode" class="overlay">
+  <div class="eyebrow num" id="dm-eyebrow"></div>
   <div id="dm-title" dir="auto" data-i18n="noShiur">No Shiur Playing</div>
+  <div class="dm-progress">
+    <div class="dm-bar" id="dm-bar" onclick="seekFromBar(event)"><div class="bar"><i id="dm-fill"></i></div></div>
+    <div class="dm-times"><span id="dm-cur">0:00</span><span id="dm-dur">0:00</span></div>
+  </div>
   <div class="dm-controls">
     <button class="dm-btn" onclick="seek(-30)" aria-label="-30s">−30</button>
-    <button class="dm-btn play" onclick="togglePlay()" aria-label="Play / Pause"><svg id="dm-play-icon" width="48" height="48" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <button class="dm-btn play" onclick="togglePlay()" aria-label="Play / Pause"><svg id="dm-play-icon" width="46" height="46" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
     <button class="dm-btn" onclick="seek(30)" aria-label="+30s">+30</button>
   </div>
-  <button class="dm-exit" onclick="toggleDrivingMode()"><span data-i18n="exitMode">Exit Mode</span></button>
+  <div class="dm-row">
+    <button class="dm-pill" id="dm-speed" onclick="cycleSpeed()">1×</button>
+    <button class="dm-pill" onclick="toggleDrivingMode()"><span data-i18n="exitMode">Exit Mode</span></button>
+  </div>
 </div>
 
 <div id="stats-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('stats-overlay')">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true">
     <button onclick="closeOverlay('stats-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="eyebrow" data-i18n="appName">Mekor Chaim SI</div>
     <h3 data-i18n="myStats">My Torah Stats</h3>
     <div class="stat-grid">
-      <div class="stat"><svg class="ic"><use href="#i-flame"/></svg><span id="stat-streak" class="stat-num">0</span><span class="stat-label" data-i18n="streak">Streak</span></div>
-      <div class="stat"><svg class="ic"><use href="#i-clock"/></svg><span id="stat-hours" class="stat-num">0</span><span class="stat-label" data-i18n="hours">Hours</span></div>
-      <div class="stat"><svg class="ic"><use href="#i-check-circle"/></svg><span id="stat-completed" class="stat-num">0</span><span class="stat-label" data-i18n="completed">Completed</span></div>
+      <div class="stat"><span id="stat-streak" class="stat-num">0</span><span class="stat-label" data-i18n="streak">Day streak</span></div>
+      <div class="stat"><span id="stat-hours" class="stat-num">0</span><span class="stat-label" data-i18n="hours">Hours learned</span></div>
+      <div class="stat"><span id="stat-completed" class="stat-num">0</span><span class="stat-label" data-i18n="completed">Completed</span></div>
+    </div>
+    <div class="stat-progress">
+      <div class="stat-progress-text" id="stat-progress-text"></div>
+      <div class="bar"><i id="stat-progress-fill"></i></div>
     </div>
   </div>
 </div>
 
 <div id="quote-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('quote-overlay')">
-  <div class="modal">
+  <div class="modal studio" role="dialog" aria-modal="true">
     <button onclick="closeOverlay('quote-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-    <h3 data-i18n="shareQuote">Share a Quote</h3>
-    <textarea id="quote-text" dir="auto" data-i18n-ph="quotePh" placeholder="Type a holy word..."></textarea>
-    <button onclick="generateAndShareQuote()" class="btn btn-primary"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="createImage">Create Royal Image</span></button>
+    <div class="studio-stage"><canvas id="quote-canvas" width="1080" height="1080"></canvas></div>
+    <div class="studio-panel">
+      <h3 data-i18n="shareQuote">Quote card</h3>
+      <div>
+        <div class="field-label"><span data-i18n="quoteLabel">Quote</span><span class="num" id="quote-count">0 / 280</span></div>
+        <textarea id="quote-text" dir="auto" maxlength="280" data-i18n-ph="quotePh" placeholder="Type or paste a line from the shiur…" oninput="drawQuote()"></textarea>
+      </div>
+      <div>
+        <div class="field-label"><span data-i18n="styleLabel">Style</span></div>
+        <div class="swatches" id="quote-styles"></div>
+      </div>
+      <div>
+        <div class="field-label"><span data-i18n="formatLabel">Format</span></div>
+        <div class="seg" id="quote-formats" style="width:100%">
+          <button style="flex:1" data-fmt="square" onclick="setQuoteFormat('square')"><span data-i18n="fmtSquare">Square</span></button>
+          <button style="flex:1" data-fmt="story" onclick="setQuoteFormat('story')"><span data-i18n="fmtStory">Story</span></button>
+        </div>
+      </div>
+      <div class="studio-actions">
+        <button onclick="shareQuote()" class="btn btn-primary" id="quote-share"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Share</span></button>
+        <button onclick="downloadQuote()" class="btn" data-i18n-label="download"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="download">Download</span></button>
+        <button onclick="copyQuote()" class="btn btn-icon" id="quote-copy" data-i18n-label="copyImg"><svg class="ic"><use href="#i-copy"/></svg></button>
+      </div>
+    </div>
   </div>
 </div>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top">
-      <div class="brand">
-        <img class="brand-logo" src="icon-192.png" alt="" width="56" height="56">
-        <div>
-          <h1 data-i18n="appName">Mekor Chaim SI</h1>
-          <div class="sub" data-i18n="appSub">Weekly Shiurim - Rabbi Zish Kohn</div>
-        </div>
+<header class="mast">
+  <div class="wrap mast-in">
+    <div class="brand">
+      <img class="brand-logo" src="icon-192.png" alt="" width="46" height="46">
+      <div class="brand-text">
+        <h1 data-i18n="appName">Mekor Chaim SI</h1>
+        <div class="sub" data-i18n="appSub">Weekly Shiurim · Rabbi Zish Kohn</div>
       </div>
-      <div class="lang-switcher"><button onclick="setLang('he')" id="lang-he" class="lang-opt" lang="he" aria-label="עברית"><span class="l-full">עברית</span><span class="l-short">עב</span></button><button onclick="setLang('en')" id="lang-en" class="lang-opt" lang="en" aria-label="English"><span class="l-full">English</span><span class="l-short">EN</span></button></div>
     </div>
-    <nav class="header-controls">
-      <button onclick="openStats()" class="nav-btn stats-btn"><svg class="ic"><use href="#i-stats"/></svg><span data-i18n="stats">Stats</span></button>
+    <nav class="nav">
       <button onclick="resumeLast()" class="nav-btn resume-btn"><svg class="ic"><use href="#i-play"/></svg><span data-i18n="resume">Resume</span></button>
-      <button id="autoplay-toggle" onclick="toggleAutoPlay()" class="nav-btn autoplay-btn"></button>
-      <button onclick="toggleDrivingMode()" class="nav-btn audio-btn"><svg class="ic"><use href="#i-headphones"/></svg><span data-i18n="audioMode">Audio</span></button>
-      <button onclick="promptNotifications()" class="nav-btn notif-btn" id="notif-btn"><svg class="ic"><use href="#i-bell"/></svg><span data-i18n="notifBtn">Alerts</span></button>
-      <button onclick="toggleTheme()" class="nav-btn theme-btn" id="theme-btn"></button>
+      <button onclick="toggleDrivingMode()" class="nav-btn" data-i18n-label="audioMode"><svg class="ic"><use href="#i-headphones"/></svg><span data-i18n="audioMode">Audio</span></button>
+      <button id="autoplay-toggle" onclick="toggleAutoPlay()" class="nav-btn" data-i18n-label="autoplay"><svg class="ic"><use href="#i-skip"/></svg><span data-i18n="autoplay">Autoplay</span></button>
+      <button onclick="openStats()" class="nav-btn" data-i18n-label="stats"><svg class="ic"><use href="#i-stats"/></svg><span data-i18n="stats">Stats</span></button>
+      <button onclick="promptNotifications()" class="nav-btn" id="notif-btn" data-i18n-label="notifBtn"><svg class="ic"><use href="#i-bell"/></svg><span data-i18n="notifBtn">Alerts</span></button>
+      <button onclick="toggleTheme()" class="nav-btn" id="theme-btn"></button>
     </nav>
+    <div class="lang-switcher"><button onclick="setLang('he')" id="lang-he" class="lang-opt" lang="he" aria-label="עברית"><span class="l-full">עברית</span><span class="l-short">עב</span></button><button onclick="setLang('en')" id="lang-en" class="lang-opt" lang="en" aria-label="English"><span class="l-full">English</span><span class="l-short">EN</span></button></div>
   </div>
-  <svg class="hero-wave" viewBox="0 0 1200 44" preserveAspectRatio="none" aria-hidden="true">
-    <path class="w1" d="M0 20c100-18 200-18 300 0s200 18 300 0 200-18 300 0 200 18 300 0v24H0z"/>
-    <path class="w2" d="M0 30c100-14 200-14 300 0s200 14 300 0 200-14 300 0 200 14 300 0v14H0z"/>
-  </svg>
 </header>
 
 <main class="wrap">
  <div class="layout">
   <div class="col-main">
-    <div class="card player-card" id="player-card">
+    <article class="card player-card" id="player-card">
       <div id="skeleton" class="skeleton"></div>
       <div id="player-content" style="display:none">
         <div class="video-container"><div id="player-placeholder"></div></div>
         <div class="player-header">
-          <h2 class="player-title" id="player-title" dir="auto">Loading...</h2>
-          <div class="player-meta">
-            <div class="meta-left"><span class="badge-main" data-i18n="torah">Torah</span><span id="player-date"></span></div>
+          <div class="eyebrow num" id="player-eyebrow"></div>
+          <h2 class="player-title" id="player-title" dir="auto"></h2>
+          <div class="player-date num" id="player-date"></div>
+          <div class="player-actions">
             <div class="share-wrap">
-              <button onclick="toggleShareMenu(event)" class="btn btn-soft"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Share</span></button>
+              <button onclick="toggleShareMenu(event)" class="btn btn-primary"><svg class="ic"><use href="#i-share"/></svg><span data-i18n="share">Share</span></button>
               <div id="share-dropdown" class="share-dropdown">
                 <button class="share-option" onclick="shareLink(false)"><svg class="ic"><use href="#i-link"/></svg><span data-i18n="copyLink">Copy App Link</span></button>
                 <button class="share-option" onclick="shareLink(true)"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="linkWithTime">Link with Current Time</span></button>
                 <button class="share-option" onclick="shareToWhatsApp()"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="shareWA">Share to WhatsApp</span></button>
               </div>
             </div>
+            <button id="btn-mark-done" onclick="toggleManualComplete()" class="btn"></button>
+            <button id="btn-fav-current" onclick="toggleFav(appState.currentId)" class="btn btn-icon" data-i18n-label="save"><svg class="ic"><use href="#i-heart"/></svg></button>
+            <div class="speed">
+              <span class="speed-label" data-i18n="speed">Speed</span>
+              <div class="seg" id="speed-btns" dir="ltr">
+                <button data-speed="1" onclick="setSpeed(1)">1×</button>
+                <button data-speed="1.25" onclick="setSpeed(1.25)">1.25×</button>
+                <button data-speed="1.5" onclick="setSpeed(1.5)">1.5×</button>
+                <button data-speed="2" onclick="setSpeed(2)">2×</button>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="speed-row">
-          <span class="speed-label" data-i18n="speed">Speed</span>
-          <div class="speed-btns" dir="ltr">
-            <button class="speed-btn active" onclick="setSpeed(1, this)">1×</button>
-            <button class="speed-btn" onclick="setSpeed(1.25, this)">1.25×</button>
-            <button class="speed-btn" onclick="setSpeed(1.5, this)">1.5×</button>
-            <button class="speed-btn" onclick="setSpeed(2, this)">2×</button>
-          </div>
-        </div>
-        <div class="notes-section">
-          <div class="notes-actions">
-            <button onclick="toggleNoteMode()" id="note-mode-btn" class="tool-btn primary"></button>
-            <button onclick="insertTimestamp()" class="tool-btn"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="timeBtn">Time</span></button>
-            <button onclick="openQuoteCreator()" class="tool-btn"><svg class="ic"><use href="#i-image"/></svg><span data-i18n="quoteBtn">Quote</span></button>
-            <button id="btn-mark-done" onclick="toggleManualComplete()" class="tool-btn"></button>
-            <button onclick="exportNotes()" class="tool-btn"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="exportBtn">Export</span></button>
+        <section class="notes">
+          <div class="notes-head">
+            <h3 data-i18n="notes">Notes</h3>
+            <span class="save-state" id="save-state"><svg class="ic"><use href="#i-check"/></svg><span data-i18n="savedState">Saved</span></span>
+            <div class="notes-tools">
+              <button onclick="toggleNoteMode()" id="note-mode-btn" class="tool-btn"></button>
+              <button onclick="insertTimestamp()" class="tool-btn"><svg class="ic"><use href="#i-clock"/></svg><span data-i18n="timeBtn">Time</span></button>
+              <button onclick="openQuoteCreator()" class="tool-btn accent"><svg class="ic"><use href="#i-quote"/></svg><span data-i18n="quoteBtn">Quote</span></button>
+              <button onclick="exportNotes()" class="tool-btn"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="exportBtn">Export</span></button>
+            </div>
           </div>
           <textarea id="notes-input" class="notes-input" dir="auto" data-i18n-ph="notesPh" placeholder="Notes autosave..."></textarea>
           <div id="notes-display" class="notes-display" dir="auto"></div>
-        </div>
+        </section>
       </div>
-    </div>
+    </article>
 
-    <div class="card email-card">
-      <div class="email-icon"><svg class="ic"><use href="#i-mail"/></svg></div>
-      <div class="email-body">
+    <section class="card email-card">
+      <div>
         <div class="email-title" data-i18n="emailTitle">Email updates</div>
         <div class="email-sub" data-i18n="emailSub">Get an email when a new shiur is published.</div>
-        <div class="email-row">
-          <input id="email-input" type="email" dir="ltr" data-i18n-ph="emailPh" placeholder="Your email address" />
-          <button class="btn btn-primary" onclick="subscribeEmail()"><span data-i18n="emailBtn">Subscribe</span></button>
-        </div>
       </div>
-    </div>
+      <form class="email-row" onsubmit="event.preventDefault(); subscribeEmail()">
+        <input id="email-input" type="email" dir="ltr" autocomplete="email" data-i18n-ph="emailPh" placeholder="Your email address" />
+        <button class="btn btn-primary" type="submit"><span data-i18n="emailBtn">Subscribe</span></button>
+      </form>
+    </section>
   </div>
 
-  <div class="col-side list-section">
-    <h2 class="section-title"><span data-i18n="allShiurim">All Shiurim</span><span id="list-count" class="count"></span></h2>
-    <div class="list-header">
-      <div class="search-wrapper"><span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span><input id="search-input" type="search" data-i18n-ph="searchPh" placeholder="Search topics..." oninput="renderList()"></div>
-      <button id="fav-filter-btn" class="fav-filter-btn" onclick="toggleFavFilter()"><svg class="ic"><use href="#i-heart"/></svg><span data-i18n="saved">Saved</span></button>
-    </div>
+  <aside class="col-side list-section">
+    <div class="list-head"><h2 class="section-title" data-i18n="allShiurim">All Shiurim</h2><span id="list-count" class="count"></span></div>
+    <div class="search-wrapper"><span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span><input id="search-input" type="search" data-i18n-ph="searchPh" placeholder="Search topics..." oninput="renderList()"></div>
+    <div class="filters"><div class="seg" id="list-filters">
+      <button data-filter="all" onclick="setFilter('all')"><span data-i18n="filterAll">All</span></button>
+      <button data-filter="todo" onclick="setFilter('todo')"><span data-i18n="filterTodo">Unwatched</span></button>
+      <button data-filter="saved" onclick="setFilter('saved')"><span data-i18n="saved">Saved</span></button>
+    </div></div>
     <ul id="shiur-list" class="list"></ul>
-  </div>
+    <div id="list-empty" class="empty-state" style="display:none"></div>
+  </aside>
  </div>
 </main>
 
@@ -453,275 +543,610 @@
   &copy; 2026 <span data-i18n="footerName">Mekor Chaim SI</span> · <span data-i18n="builtBy">Built by</span> <a href="mailto:ccdesign.nys@gmail.com">CC Design</a><br>
   <a class="footer-wa" href="https://wa.me/13472449382" target="_blank" rel="noopener"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="contactWA">Contact me on WhatsApp</span></a>
 </footer>
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script>
-  // 1. YouTube API Robust Loading
-  (function loadYouTubeAPI() {
-    if (window.YT && window.YT.Player) { onYouTubeIframeAPIReady(); return; }
-    const tag = document.createElement('script');
-    tag.src = 'https://www.youtube.com/iframe_api';
-    const firstScriptTag = document.getElementsByTagName('script')[0];
-    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
-  })();
-
   const API_KEY = "AIzaSyCTwayKPsc9hlF-ewhl_23DB8fbG7N3k4I", PLAYLIST_ID = "PL5_QJLfJsSyaMFbbQVSWX5TY6nL0Snm3q";
+  const SPEEDS = [1, 1.25, 1.5, 2];
+
   const I18N = {
-    en: { pageTitle:"Weekly Shiur - Mekor Chaim SI", appName:"Mekor Chaim SI", appSub:"Weekly Shiurim - Rabbi Zish Kohn",
-      stats:"Stats", resume:"Resume", autoplay:"Autoplay", autoplayOn:"Auto Play: ON", autoplayOff:"Auto Play: OFF", audioMode:"Audio",
-      darkMode:"Dark", lightMode:"Light", speed:"Speed", allShiurim:"All Shiurim", nowPlaying:"Now playing", noResults:"No shiurim found.", minShort:"min", installTitle:"Install App", installSub:"For the best experience!", installBtn:"Install",
-      noShiur:"No Shiur Playing", exitMode:"Exit Mode", myStats:"My Torah Stats", streak:"Streak", hours:"Hours", completed:"Completed",
-      shareQuote:"Share a Quote", quotePh:"Type a holy word...", createImage:"Create Royal Image", torah:"Torah", share:"Share",
-      copyLink:"Copy App Link", linkWithTime:"Link with Current Time", shareWA:"Share to WhatsApp", notifBtn:"Alerts", notifOn:"Notifications already on", notifBlocked:"Notifications are blocked in browser settings", emailTitle:"Email updates", emailSub:"Get an email when a new shiur is published.", emailPh:"Your email address", emailBtn:"Subscribe", emailBad:"Enter a valid email address", emailSubject:"New subscriber — shiur email updates", emailBodyPrefix:"Please add this email to the distribution list: ", emailSent:"Opening your email app — press send!", view:"View", edit:"Edit",
-      timeBtn:"Time", quoteBtn:"Quote", markDone:"Mark Done", doneState:"Completed", exportBtn:"Export", notesPh:"Notes autosave...",
-      noNotes:"No notes yet.", searchPh:"Search topics...", saved:"Saved", noSaved:"No saved lessons.", linkCopied:"Link Copied!",
-      resuming:"Resuming...", noNotesExport:"No notes to export", loadFail:"Couldn't load the latest shiurim. Showing saved list.",
-      newBadge:"NEW", footerName:"Mekor Chaim SI", builtBy:"Built by", contactWA:"Contact me on WhatsApp" },
-    he: { pageTitle:"שיעור שבועי - מקור חיים", appName:"מקור חיים", appSub:"שיעורים שבועיים - הרב זיש כהן",
-      stats:"סטטיסטיקה", resume:"המשך", autoplay:"אוטומטי", autoplayOn:"ניגון אוטומטי: פעיל", autoplayOff:"ניגון אוטומטי: כבוי", audioMode:"שמע",
-      darkMode:"כהה", lightMode:"בהיר", speed:"מהירות", allShiurim:"כל השיעורים", nowPlaying:"מתנגן כעת", noResults:"לא נמצאו שיעורים.", minShort:"דק׳", installTitle:"התקן אפליקציה", installSub:"לחוויה הטובה ביותר!", installBtn:"התקן",
-      noShiur:"אין שיעור מתנגן", exitMode:"יציאה", myStats:"הסטטיסטיקה שלי", streak:"רצף", hours:"שעות", completed:"הושלמו",
-      shareQuote:"שתף ציטוט", quotePh:"כתוב דבר תורה...", createImage:"צור תמונה", torah:"תורה", share:"שתף",
-      copyLink:"העתק קישור", linkWithTime:"קישור עם זמן נוכחי", shareWA:"שתף בוואטסאפ", notifBtn:"התראות", notifOn:"ההתראות כבר פעילות", notifBlocked:"ההתראות חסומות בהגדרות הדפדפן", emailTitle:"עדכוני אימייל", emailSub:"קבל אימייל כששיעור חדש מתפרסם.", emailPh:"כתובת האימייל שלך", emailBtn:"הירשם", emailBad:"הכנס כתובת אימייל תקינה", emailSubject:"נרשם חדש — עדכוני שיעורים באימייל", emailBodyPrefix:"נא להוסיף את האימייל הזה לרשימת התפוצה: ", emailSent:"פותח את אפליקציית האימייל — לחץ שלח!", view:"צפה", edit:"ערוך",
-      timeBtn:"זמן", quoteBtn:"ציטוט", markDone:"סמן כהושלם", doneState:"הושלם", exportBtn:"ייצא", notesPh:"הערות נשמרות אוטומטית...",
-      noNotes:"אין הערות עדיין.", searchPh:"חפש נושאים...", saved:"שמורים", noSaved:"אין שיעורים שמורים.", linkCopied:"הקישור הועתק!",
-      resuming:"ממשיך...", noNotesExport:"אין הערות לייצוא", loadFail:"לא ניתן לטעון שיעורים חדשים. מציג רשימה שמורה.",
-      newBadge:"חדש", footerName:"מקור חיים", builtBy:"נבנה ע״י", contactWA:"צור קשר בוואטסאפ" }
+    en: { pageTitle:"Weekly Shiur - Mekor Chaim SI", appName:"Mekor Chaim SI", appSub:"Weekly Shiurim · Rabbi Zish Kohn",
+      stats:"Stats", resume:"Resume", autoplay:"Autoplay", autoplayOn:"Autoplay is on", autoplayOff:"Autoplay is off", audioMode:"Audio",
+      darkMode:"Dark", lightMode:"Light", installTitle:"Install the app", installSub:"One tap from your home screen.", installBtn:"Install",
+      noShiur:"No shiur playing", exitMode:"Exit", myStats:"My learning", streak:"Day streak", hours:"Hours learned", completed:"Completed",
+      statsOf:"{a} of {b} shiurim completed", shiurNo:"Shiur", weekly:"Weekly shiur",
+      shareQuote:"Quote card", quoteLabel:"Quote", quotePh:"Type or paste a line from the shiur…", quoteEmpty:"Your quote will appear here",
+      styleLabel:"Style", formatLabel:"Format", fmtSquare:"Square", fmtStory:"Story", download:"Download", copyImg:"Copy image",
+      imgCopied:"Image copied", imgSaved:"Image saved", copyFail:"Copying images isn't supported here", quoteNeedText:"Write a quote first",
+      styleInk:"Ink", styleParchment:"Parchment", styleNight:"Night", styleTide:"Tide",
+      share:"Share", save:"Save", copyLink:"Copy link", linkWithTime:"Link at current time", shareWA:"Share to WhatsApp",
+      notifBtn:"Alerts", notifOn:"Notifications are on", notifOff:"Notifications are off", notifConfirmOff:"Turn off new-shiur notifications?",
+      notifBlocked:"Notifications are blocked in browser settings",
+      emailTitle:"Email updates", emailSub:"Get an email when a new shiur is published.", emailPh:"Your email address", emailBtn:"Subscribe",
+      emailBad:"Enter a valid email address", emailSubject:"New subscriber — shiur email updates",
+      emailBodyPrefix:"Please add this email to the distribution list: ", emailSent:"Opening your email app — press send!",
+      view:"Preview", edit:"Edit", notes:"Notes", savedState:"Saved", timeBtn:"Time", quoteBtn:"Quote", exportBtn:"Export",
+      markDone:"Mark done", doneState:"Completed", notesPh:"Write as you listen — notes save automatically.", noNotes:"No notes yet.",
+      speed:"Speed", allShiurim:"All Shiurim", searchPh:"Search shiurim…", filterAll:"All", filterTodo:"Unwatched", saved:"Saved",
+      noSaved:"No saved shiurim yet. Tap the heart to keep one here.", noResults:"No shiurim found.", allWatched:"You've watched everything. Yasher koach!",
+      nowPlaying:"Now playing", minShort:"min", minLeft:"min left", newBadge:"NEW",
+      linkCopied:"Link copied", resuming:"Resuming…", noNotesExport:"No notes to export",
+      loadFail:"Couldn't load the latest shiurim.", footerName:"Mekor Chaim SI", builtBy:"Built by", contactWA:"Contact me on WhatsApp" },
+    he: { pageTitle:"שיעור שבועי - מקור חיים", appName:"מקור חיים", appSub:"שיעורים שבועיים · הרב זיש כהן",
+      stats:"נתונים", resume:"המשך", autoplay:"אוטומטי", autoplayOn:"ניגון אוטומטי פעיל", autoplayOff:"ניגון אוטומטי כבוי", audioMode:"שמע",
+      darkMode:"כהה", lightMode:"בהיר", installTitle:"התקנת האפליקציה", installSub:"בלחיצה אחת ממסך הבית.", installBtn:"התקן",
+      noShiur:"אין שיעור מתנגן", exitMode:"יציאה", myStats:"הלימוד שלי", streak:"רצף ימים", hours:"שעות לימוד", completed:"הושלמו",
+      statsOf:"{a} מתוך {b} שיעורים הושלמו", shiurNo:"שיעור", weekly:"שיעור שבועי",
+      shareQuote:"כרטיס ציטוט", quoteLabel:"ציטוט", quotePh:"כתבו או הדביקו משפט מהשיעור…", quoteEmpty:"הציטוט שלכם יופיע כאן",
+      styleLabel:"סגנון", formatLabel:"פורמט", fmtSquare:"ריבוע", fmtStory:"סטורי", download:"הורדה", copyImg:"העתקת תמונה",
+      imgCopied:"התמונה הועתקה", imgSaved:"התמונה נשמרה", copyFail:"העתקת תמונות אינה נתמכת כאן", quoteNeedText:"כתבו ציטוט קודם",
+      styleInk:"דיו", styleParchment:"קלף", styleNight:"לילה", styleTide:"גאות",
+      share:"שיתוף", save:"שמירה", copyLink:"העתקת קישור", linkWithTime:"קישור לזמן הנוכחי", shareWA:"שיתוף בוואטסאפ",
+      notifBtn:"התראות", notifOn:"ההתראות פעילות", notifOff:"ההתראות כבויות", notifConfirmOff:"לכבות התראות על שיעורים חדשים?",
+      notifBlocked:"ההתראות חסומות בהגדרות הדפדפן",
+      emailTitle:"עדכונים באימייל", emailSub:"קבלו אימייל כששיעור חדש מתפרסם.", emailPh:"כתובת האימייל שלך", emailBtn:"הרשמה",
+      emailBad:"הכניסו כתובת אימייל תקינה", emailSubject:"נרשם חדש — עדכוני שיעורים באימייל",
+      emailBodyPrefix:"נא להוסיף את האימייל הזה לרשימת התפוצה: ", emailSent:"פותח את אפליקציית האימייל — לחצו שלח!",
+      view:"תצוגה", edit:"עריכה", notes:"הערות", savedState:"נשמר", timeBtn:"זמן", quoteBtn:"ציטוט", exportBtn:"ייצוא",
+      markDone:"סימון כהושלם", doneState:"הושלם", notesPh:"כתבו תוך כדי האזנה — ההערות נשמרות אוטומטית.", noNotes:"אין הערות עדיין.",
+      speed:"מהירות", allShiurim:"כל השיעורים", searchPh:"חיפוש שיעורים…", filterAll:"הכל", filterTodo:"טרם נצפו", saved:"שמורים",
+      noSaved:"אין שיעורים שמורים. לחצו על הלב כדי לשמור שיעור.", noResults:"לא נמצאו שיעורים.", allWatched:"צפיתם בהכל. יישר כח!",
+      nowPlaying:"מתנגן כעת", minShort:"דק׳", minLeft:"דק׳ נותרו", newBadge:"חדש",
+      linkCopied:"הקישור הועתק", resuming:"ממשיך…", noNotesExport:"אין הערות לייצוא",
+      loadFail:"לא ניתן לטעון שיעורים חדשים.", footerName:"מקור חיים", builtBy:"נבנה ע״י", contactWA:"צור קשר בוואטסאפ" }
   };
-  function ic(n){ return '<svg class="ic"><use href="#i-' + n + '"/></svg>'; }
-  function t(k){ const l = localStorage.getItem('mc_lang') || 'en'; return (I18N[l] && I18N[l][k]) || I18N.en[k] || k; }
-  function applyLang(lang){
-    localStorage.setItem('mc_lang', lang);
-    document.documentElement.lang = lang === 'he' ? 'he' : 'en';
-    document.documentElement.dir = lang === 'he' ? 'rtl' : 'ltr';
+
+  const $ = id => document.getElementById(id);
+  const lang = () => localStorage.getItem('mc_lang') || 'en';
+  const t = k => (I18N[lang()] && I18N[lang()][k]) || I18N.en[k] || k;
+  const ic = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c]));
+  const readJSON = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } };
+  const todayStr = (off = 0) => { const d = new Date(Date.now() + off * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+  const fmtTime = s => { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), ss = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + ss : m + ':' + ss; };
+
+  // ---------- Dates ----------
+  function fmtDate(iso, l = lang()) { try { return new Intl.DateTimeFormat(l === 'he' ? 'he-IL' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(iso)); } catch (e) { return ''; } }
+  function gematria(n) {
+    n = n % 1000; const H = ['', 'ק', 'ר', 'ש', 'ת', 'תק', 'תר', 'תש', 'תת', 'תתק'], T = ['', 'י', 'כ', 'ל', 'מ', 'נ', 'ס', 'ע', 'פ', 'צ'], O = ['', 'א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ז', 'ח', 'ט'];
+    const r = n % 100, s = H[Math.floor(n / 100)] + (r === 15 ? 'טו' : r === 16 ? 'טז' : T[Math.floor(r / 10)] + O[r % 10]);
+    return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳';
+  }
+  function hebDate(iso, l = lang()) {
+    try {
+      const d = new Date(iso);
+      if (l !== 'he') return new Intl.DateTimeFormat('en-u-ca-hebrew', { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+      const parts = {}; new Intl.DateTimeFormat('he-u-ca-hebrew-nu-latn', { year: 'numeric', month: 'long', day: 'numeric' }).formatToParts(d).forEach(p => { parts[p.type] = p.value; });
+      const day = parseInt(parts.day), year = parseInt(parts.year);
+      if (!day || !year || !parts.month) return '';
+      return gematria(day) + ' ' + (parts.month.startsWith('ב') && parts.month.length > 4 ? '' : 'ב') + parts.month + ' ' + gematria(year);
+    } catch (e) { return ''; }
+  }
+  function shiurNo(id) { const i = appState.allData.findIndex(d => d.id === id); return i < 0 ? 0 : appState.allData.length - i; }
+  function eyebrowFor(item, short) { const h = hebDate(item.pubDate), he = lang() === 'he'; return (short ? (he ? 'מס׳ ' : '№ ') : (he ? t('shiurNo') + ' ' : t('shiurNo') + ' № ')) + shiurNo(item.id) + (h ? ' · ' + h : ''); }
+
+  // ---------- State ----------
+  const appState = {
+    allData: readJSON('mc_all_data', []),
+    currentId: null, playerReady: false, isNoteEditMode: true, filter: 'all', pendingTime: null,
+    autoPlay: localStorage.getItem('mc_autoplay') === 'true',
+    speed: parseFloat(localStorage.getItem('mc_speed')) || 1,
+    favorites: new Set(readJSON('mc_favorites', [])),
+    progress: readJSON('mc_progress', {}),
+    notes: readJSON('mc_notes', {}),
+    durations: readJSON('mc_durations', {}),
+    stats: Object.assign({ totalSeconds: 0, streak: 0, lastVisit: "", dailySeconds: 0 }, readJSON('mc_stats', {})),
+    completed: new Set(readJSON('mc_completed', [])),
+    save() {
+      try {
+        localStorage.setItem('mc_favorites', JSON.stringify([...this.favorites]));
+        localStorage.setItem('mc_progress', JSON.stringify(this.progress));
+        localStorage.setItem('mc_notes', JSON.stringify(this.notes));
+        localStorage.setItem('mc_durations', JSON.stringify(this.durations));
+        localStorage.setItem('mc_stats', JSON.stringify(this.stats));
+        localStorage.setItem('mc_completed', JSON.stringify([...this.completed]));
+        localStorage.setItem('mc_autoplay', this.autoPlay);
+        localStorage.setItem('mc_speed', this.speed);
+        localStorage.setItem('mc_all_data', JSON.stringify(this.allData));
+      } catch (e) {}
+    }
+  };
+  const currentItem = () => appState.allData.find(d => d.id === appState.currentId);
+
+  // ---------- Language ----------
+  function applyLang(l) {
+    localStorage.setItem('mc_lang', l);
+    document.documentElement.lang = l === 'he' ? 'he' : 'en';
+    document.documentElement.dir = l === 'he' ? 'rtl' : 'ltr';
     document.title = t('pageTitle');
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
-    document.getElementById('lang-he').classList.toggle('active', lang === 'he');
-    document.getElementById('lang-en').classList.toggle('active', lang !== 'he');
-    if(!appState.currentId) document.getElementById('dm-title').textContent = t('noShiur');
-    updateThemeUI(document.body.classList.contains('dark-mode'));
-    updateAutoPlayUI(); updateNoteBtnUI(); updateManualBtnUI(); renderList();
-    updateNotesDisplay(document.getElementById('notes-input').value);
+    document.querySelectorAll('[data-i18n-label]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nLabel)); el.title = t(el.dataset.i18nLabel); });
+    $('lang-he').classList.toggle('active', l === 'he');
+    $('lang-en').classList.toggle('active', l !== 'he');
+    updateThemeUI(); updateAutoPlayUI(); updateNoteBtnUI(); renderPlayerMeta(); renderList(); renderQuoteStyles();
+    updateNotesDisplay($('notes-input').value);
+    if ($('quote-overlay').classList.contains('active')) drawQuote();
   }
-  function setLang(lang){ applyLang(lang); }
-  function updateNoteBtnUI(){ const b = document.getElementById('note-mode-btn'); if(b) b.innerHTML = appState.isNoteEditMode ? ic("pencil") + "<span>" + t("edit") + "</span>" : ic("eye") + "<span>" + t("view") + "</span>"; }
+  function setLang(l) { applyLang(l); }
 
-  let deferredPrompt;
-
-  const appState = {
-    allData: JSON.parse(localStorage.getItem('mc_all_data') || '[]'),
-    currentId: null, playerReady: false, isNoteEditMode: true, 
-    autoPlay: localStorage.getItem('mc_autoplay') === 'true',
-    favorites: new Set(JSON.parse(localStorage.getItem('mc_favorites') || '[]')),
-    progress: JSON.parse(localStorage.getItem('mc_progress') || '{}'),
-    notes: JSON.parse(localStorage.getItem('mc_notes') || '{}'),
-    durations: JSON.parse(localStorage.getItem('mc_durations') || '{}'),
-    stats: JSON.parse(localStorage.getItem('mc_stats') || '{"totalSeconds":0, "streak":0, "lastVisit":"", "dailySeconds":0}'),
-    completed: new Set(JSON.parse(localStorage.getItem('mc_completed') || '[]')),
-    save() {
-      localStorage.setItem('mc_favorites', JSON.stringify([...this.favorites]));
-      localStorage.setItem('mc_progress', JSON.stringify(this.progress));
-      localStorage.setItem('mc_notes', JSON.stringify(this.notes));
-      localStorage.setItem('mc_durations', JSON.stringify(this.durations));
-      localStorage.setItem('mc_stats', JSON.stringify(this.stats));
-      localStorage.setItem('mc_completed', JSON.stringify([...this.completed]));
-      localStorage.setItem('mc_autoplay', this.autoPlay);
-      localStorage.setItem('mc_all_data', JSON.stringify(this.allData));
-    }
-  };
-
-  let player = null, progressInterval = null;
-
+  // ---------- YouTube player ----------
+  let player = null, tickTimer = null, tickCount = 0;
+  (function loadYouTubeAPI() {
+    const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+  })();
   function onYouTubeIframeAPIReady() {
     player = new YT.Player('player-placeholder', {
       height: '100%', width: '100%', videoId: '',
-      playerVars: { 'playsinline': 1, 'rel': 0, 'modestbranding': 1, 'origin': window.location.origin },
-      events: { 
-        'onReady': () => { appState.playerReady = true; startWatchdog(); }, 
-        'onStateChange': onPlayerStateChange 
-      }
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, origin: window.location.origin },
+      events: { onReady: onPlayerReady, onStateChange: onPlayerStateChange }
     });
-    initApp();
+  }
+  function onPlayerReady() {
+    appState.playerReady = true;
+    if (appState.currentId) loadIntoPlayer(appState.currentId, appState.pendingTime, false); else maybeStart();
+  }
+  function startTimeFor(id, time) {
+    if (time != null && !isNaN(time)) return time;
+    const p = appState.progress[id] || 0, d = appState.durations[id] || 0;
+    return (d && p > d - 15) ? 0 : p;   // finished shiurim start over
+  }
+  function loadIntoPlayer(id, time, autoplay) {
+    if (!appState.playerReady) { appState.pendingTime = time; return; }
+    const opts = { videoId: id, startSeconds: startTimeFor(id, time) };
+    try { autoplay ? player.loadVideoById(opts) : player.cueVideoById(opts); } catch (e) {}
   }
 
-  function initApp() {
-    if(appState.allData.length > 0) { renderList(); showUI(); }
-    fetchAllData(); applySavedTheme(); applyLang(localStorage.getItem('mc_lang') || 'en');
-    window.addEventListener('beforeunload', () => { updateStreak(); appState.save(); });
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./OneSignalSDKWorker.js').catch(()=>{});
+  function maybeStart() {
+    if (appState.currentId || !appState.allData.length) return;
+    const params = new URLSearchParams(window.location.search), v = params.get('v'), tt = parseInt(params.get('t'));
+    const id = (v && appState.allData.some(d => d.id === v)) ? v : appState.allData[0].id;
+    openShiur(id, { autoplay: false, time: isNaN(tt) ? null : tt });
   }
 
-  function startWatchdog() {
-    const watchdog = setInterval(() => {
-      if (appState.playerReady && appState.allData.length > 0) {
-        const title = document.getElementById("player-title").textContent;
-        if (title === "Loading..." || title === "Select a shiur") {
-          const params = new URLSearchParams(window.location.search);
-          const v = params.get('v'), t = params.get('t');
-          
-          if (v && appState.allData.some(d => d.id === v)) {
-            playVideo(v, false, t ? parseInt(t) : null);
-          } else { 
-            playVideo(appState.allData[0].id, false); 
-          }
-          
-        } else { clearInterval(watchdog); }
-      }
-    }, 1000);
-    setTimeout(() => clearInterval(watchdog), 15000);
+  function openShiur(id, { scroll = false, time = null, autoplay = true } = {}) {
+    const item = appState.allData.find(d => d.id === id);
+    if (!item) return;
+    appState.currentId = id;
+    localStorage.setItem('mc_viewed_' + id, 'true');
+    $('notes-input').value = appState.notes[id] || "";
+    updateNotesDisplay(appState.notes[id] || "");
+    showUI(); renderPlayerMeta(); renderList(); updateAudioUI();
+    loadIntoPlayer(id, time, autoplay);
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function showUI() { document.getElementById("skeleton").style.display = "none"; document.getElementById("player-content").style.display = "block"; }
+  function onPlayerStateChange(e) {
+    const playing = e.data === YT.PlayerState.PLAYING;
+    clearInterval(tickTimer);
+    if (playing) {
+      localStorage.setItem('lastWatched', appState.currentId);
+      if (player.getPlaybackRate && player.getPlaybackRate() !== appState.speed) player.setPlaybackRate(appState.speed);
+      tickTimer = setInterval(tick, 1000);
+    } else { appState.save(); }
+    if (e.data === YT.PlayerState.ENDED) {
+      markCompleted(appState.currentId);
+      if (appState.autoPlay) { const idx = appState.allData.findIndex(d => d.id === appState.currentId); if (idx > -1 && idx < appState.allData.length - 1) openShiur(appState.allData[idx + 1].id); }
+    }
+    $('dm-play-icon').innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
+    updateAudioUI();
+  }
 
+  function tick() {
+    const id = appState.currentId; if (!id || !player.getCurrentTime) return;
+    const cur = Math.floor(player.getCurrentTime()), dur = player.getDuration() || 0;
+    appState.progress[id] = cur;
+    appState.stats.totalSeconds += 1;
+    trackDaily();
+    if (dur > 0) {
+      if (!appState.durations[id]) { appState.durations[id] = dur; renderPlayerMeta(); renderList(); }
+      appState.durations[id] = dur;
+      if (cur > dur * 0.9) markCompleted(id);
+      const bar = document.querySelector('.item[data-id="' + id + '"] .item-progress-fill');
+      if (bar) { bar.style.width = (appState.completed.has(id) ? 100 : cur / dur * 100) + '%'; bar.parentNode.style.visibility = 'visible'; }
+    }
+    updateAudioUI();
+    if (++tickCount % 5 === 0) appState.save();
+  }
+
+  // A day counts toward the streak once two minutes have been learned.
+  function trackDaily() {
+    const s = appState.stats, today = todayStr();
+    if (s.day !== today) { s.day = today; s.dailySeconds = 0; }
+    s.dailySeconds += 1;
+    if (s.dailySeconds >= 120 && s.lastVisit !== today) {
+      s.streak = s.lastVisit === todayStr(-1) ? (s.streak || 0) + 1 : 1;
+      s.lastVisit = today;
+    }
+  }
+  function currentStreak() { const s = appState.stats; return (s.lastVisit === todayStr() || s.lastVisit === todayStr(-1)) ? (s.streak || 0) : 0; }
+
+  function celebrate() { if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 75, origin: { y: 0.7 }, colors: ['#166e8a', '#d3a95a', '#f5efe1', '#0c3d4c'] }); }
+  function markCompleted(id) {
+    if (!id || appState.completed.has(id)) return;
+    appState.completed.add(id); appState.save(); celebrate(); renderList(); renderPlayerMeta();
+  }
+
+  // ---------- Data ----------
   async function fetchAllData(token = "", acc = []) {
     try {
       const res = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet,contentDetails&maxResults=50&playlistId=${PLAYLIST_ID}&key=${API_KEY}&pageToken=${token}&_t=${Date.now()}`);
       const data = await res.json();
+      if (!data.items) throw new Error('no items');
       acc.push(...data.items);
       if (data.nextPageToken) return fetchAllData(data.nextPageToken, acc);
-      const newData = acc.map(i => ({ id: i.contentDetails.videoId, title: i.snippet.title, pubDate: i.contentDetails.videoPublishedAt, dateNice: new Date(i.contentDetails.videoPublishedAt).toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric"}) })).sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
-      if(JSON.stringify(newData) !== JSON.stringify(appState.allData)) { appState.allData = newData; appState.save(); renderList(); showUI(); }
-    } catch(e) { showUI(); if(appState.allData.length === 0) showToast(t("loadFail")); }
+      const newData = acc.filter(i => i.contentDetails && i.contentDetails.videoPublishedAt)
+        .map(i => ({ id: i.contentDetails.videoId, title: i.snippet.title, pubDate: i.contentDetails.videoPublishedAt, dateNice: fmtDate(i.contentDetails.videoPublishedAt, 'en') }))
+        .sort((a, b) => new Date(b.pubDate) - new Date(a.pubDate));
+      if (JSON.stringify(newData) !== JSON.stringify(appState.allData)) { appState.allData = newData; appState.save(); renderList(); renderPlayerMeta(); }
+      maybeStart();
+    } catch (e) { if (appState.allData.length === 0) { showUI(); showToast(t("loadFail")); } }
+  }
+  function showUI() { $("skeleton").style.display = "none"; $("player-content").style.display = "block"; }
+
+  // ---------- Rendering ----------
+  function durationLabel(id) {
+    const dur = appState.durations[id] || 0, prog = appState.progress[id] || 0;
+    if (!dur) return '';
+    if (!appState.completed.has(id) && prog > 30 && prog < dur * 0.9) return Math.max(1, Math.round((dur - prog) / 60)) + ' ' + t('minLeft');
+    return Math.round(dur / 60) + ' ' + t('minShort');
   }
 
-  function playVideo(id, autoScroll, time = null) {
-    if(!appState.playerReady) return;
-    appState.currentId = id; localStorage.setItem('lastWatched', id);
-    const item = appState.allData.find(d => d.id === id);
-    if(!item) return;
-    localStorage.setItem('mc_viewed_' + id, 'true');
-    document.getElementById("player-title").textContent = item.title;
-    document.getElementById("player-date").textContent = item.dateNice;
-    document.getElementById("notes-input").value = appState.notes[id] || "";
-    document.getElementById("dm-title").textContent = item.title;
-    updateNotesDisplay(appState.notes[id] || "");
-    updateManualBtnUI();
-    player.loadVideoById({ videoId: id, startSeconds: time !== null ? time : (appState.progress[id] || 0) });
-    renderList(); if(autoScroll) window.scrollTo({top: 0, behavior: 'smooth'});
+  function renderPlayerMeta() {
+    const item = currentItem();
+    if (!item) { $('dm-title').textContent = t('noShiur'); $('dm-eyebrow').textContent = ''; return; }
+    const dl = durationLabel(item.id);
+    $('player-eyebrow').textContent = eyebrowFor(item);
+    $('player-title').textContent = item.title;
+    $('player-date').textContent = fmtDate(item.pubDate) + (dl ? ' · ' + dl : '');
+    $('dm-title').textContent = item.title;
+    $('dm-eyebrow').textContent = eyebrowFor(item);
+    const done = appState.completed.has(item.id), b = $('btn-mark-done');
+    b.innerHTML = done ? ic("check-circle") + "<span>" + t("doneState") + "</span>" : ic("circle") + "<span>" + t("markDone") + "</span>";
+    b.classList.toggle("is-done", done); b.setAttribute('aria-pressed', done);
+    const fav = appState.favorites.has(item.id);
+    $('btn-fav-current').classList.toggle('active', fav); $('btn-fav-current').setAttribute('aria-pressed', fav);
+    document.querySelectorAll('#speed-btns button').forEach(x => x.classList.toggle('active', parseFloat(x.dataset.speed) === appState.speed));
+    $('dm-speed').textContent = appState.speed + '×';
   }
 
-  function onPlayerStateChange(e) {
-    if (e.data === YT.PlayerState.PLAYING) {
-      if (progressInterval) clearInterval(progressInterval);
-      progressInterval = setInterval(() => {
-        const t = Math.floor(player.getCurrentTime()), dur = player.getDuration();
-        appState.progress[appState.currentId] = t;
-        appState.stats.totalSeconds += 1;
-        if(dur > 0) {
-          appState.durations[appState.currentId] = dur;
-          if (t > dur * 0.9 && !appState.completed.has(appState.currentId)) { appState.completed.add(appState.currentId); confetti(); renderList(); updateManualBtnUI(); }
-          if (t >= dur - 2 && appState.autoPlay) { const idx = appState.allData.findIndex(d => d.id === appState.currentId); if (idx < appState.allData.length - 1) playVideo(appState.allData[idx + 1].id, false); }
-        }
-        updateLiveProgressBar(t, dur);
-      }, 1000);
-      document.getElementById("dm-play-icon").innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
-    } else { 
-      clearInterval(progressInterval); 
-      document.getElementById("dm-play-icon").innerHTML = '<path d="M8 5v14l11-7z"/>';
-    }
-  }
+  function isNewItem(item, idx) { return idx === 0 && !localStorage.getItem('mc_viewed_' + item.id) && (Date.now() - new Date(item.pubDate)) < 10 * 864e5; }
 
   function renderList() {
-    const list = document.getElementById("shiur-list"), filter = document.getElementById("search-input").value.toLowerCase();
+    const list = $("shiur-list"), empty = $("list-empty"), q = $("search-input").value.trim().toLowerCase();
+    document.querySelectorAll('#list-filters button').forEach(b => b.classList.toggle('active', b.dataset.filter === appState.filter));
+    const rows = appState.allData.map((item, idx) => ({ item, idx })).filter(({ item }) => {
+      if (appState.filter === 'saved' && !appState.favorites.has(item.id)) return false;
+      if (appState.filter === 'todo' && appState.completed.has(item.id)) return false;
+      if (!q) return true;
+      return (item.title + ' ' + fmtDate(item.pubDate) + ' ' + (item.dateNice || '') + ' ' + hebDate(item.pubDate) + ' ' + shiurNo(item.id)).toLowerCase().includes(q);
+    });
+    $("list-count").textContent = appState.allData.length ? rows.length : '';
     list.innerHTML = "";
-    const filtered = appState.allData.filter(i => (i.title.toLowerCase().includes(filter) || i.dateNice.toLowerCase().includes(filter)) && (!appState.showFavoritesOnly || appState.favorites.has(i.id)));
-    document.getElementById("list-count").textContent = filtered.length || "";
-    if (filtered.length === 0) {
-      if (appState.showFavoritesOnly) list.innerHTML = `<li class="empty-state"><span class="empty-state-icon" style="color:var(--fav)">${ic("heart")}</span><div class="empty-state-text">${t("noSaved")}</div></li>`;
-      else if (filter) list.innerHTML = `<li class="empty-state"><span class="empty-state-icon">${ic("search")}</span><div class="empty-state-text">${t("noResults")}</div></li>`;
+    if (rows.length === 0) {
+      const msg = !appState.allData.length ? '' : q ? ic('search') + esc(t('noResults')) : appState.filter === 'saved' ? ic('heart') + esc(t('noSaved')) : appState.filter === 'todo' ? ic('check-circle') + esc(t('allWatched')) : '';
+      empty.innerHTML = msg; empty.style.display = msg ? 'block' : 'none';
       return;
     }
-    filtered.forEach((item) => {
-      const prog = appState.progress[item.id] || 0, dur = appState.durations[item.id] || 0, isComp = appState.completed.has(item.id), isViewed = localStorage.getItem('mc_viewed_'+item.id);
-      let percent = isComp ? 100 : (dur > 0 ? (prog/dur)*100 : 0);
-      const isNew = item.pubDate === localStorage.getItem('mc_latest') && !isViewed, isActive = item.id === appState.currentId, isFav = appState.favorites.has(item.id);
-      const li = document.createElement("li"); li.className = `item ${isActive ? 'active' : ''}`; li.dataset.id = item.id;
-      li.innerHTML = `<div class="item-thumb"><img src="https://i.ytimg.com/vi/${item.id}/mqdefault.jpg" alt="" loading="lazy">${isComp ? '<div class="completed-icon">' + ic("check") + '</div>' : ''}${dur ? '<span class="thumb-dur">' + Math.round(dur/60) + ' ' + t("minShort") + '</span>' : ''}<div class="item-progress" ${percent > 0 ? '' : 'style="background:none"'}><div class="item-progress-fill" style="width:${percent}%"></div></div></div><div class="item-body"><div class="item-title" dir="auto">${item.title}</div><div class="item-date">${isActive ? '<span class="now-playing"><span class="eq"><i></i><i></i><i></i></span>' + t("nowPlaying") + '</span>' : ''}${isNew ? '<span class="new-badge">' + t("newBadge") + '</span>' : ''}<span>${item.dateNice}</span></div></div><button class="fav-btn ${isFav ? 'active' : ''}" aria-label="${t("saved")}" aria-pressed="${isFav}" onclick="event.stopPropagation(); toggleFav('${item.id}')">${ic("heart")}</button>`;
-      li.onclick = () => playVideo(item.id, true); list.appendChild(li);
+    empty.style.display = 'none';
+    const frag = document.createDocumentFragment();
+    rows.forEach(({ item, idx }) => {
+      const prog = appState.progress[item.id] || 0, dur = appState.durations[item.id] || 0, isComp = appState.completed.has(item.id);
+      const percent = isComp ? 100 : (dur > 0 ? Math.min(100, prog / dur * 100) : 0);
+      const isActive = item.id === appState.currentId, isFav = appState.favorites.has(item.id), dl = durationLabel(item.id);
+      const li = document.createElement("li"); li.className = 'item' + (isActive ? ' active' : ''); li.dataset.id = item.id; li.tabIndex = 0;
+      li.innerHTML =
+        `<div class="item-thumb"><img src="https://i.ytimg.com/vi/${esc(item.id)}/mqdefault.jpg" alt="" loading="lazy">${isComp ? '<div class="thumb-done">' + ic("check") + '</div>' : ''}<div class="item-progress" style="visibility:${percent > 0 && !isComp ? 'visible' : 'hidden'}"><div class="item-progress-fill" style="width:${percent}%"></div></div></div>` +
+        `<div class="item-body"><div class="eyebrow num">${esc(eyebrowFor(item, true))}</div><div class="item-title" dir="auto">${esc(item.title)}</div>` +
+        `<div class="item-meta num">${isActive ? '<span class="now-playing"><span class="eq"><i></i><i></i><i></i></span>' + esc(t("nowPlaying")) + '</span>' : ''}${isNewItem(item, idx) ? '<span class="new-badge">' + esc(t("newBadge")) + '</span>' : ''}<span>${esc(fmtDate(item.pubDate))}${dl ? ' · ' + esc(dl) : ''}</span></div></div>` +
+        `<button class="fav-btn ${isFav ? 'active' : ''}" aria-label="${esc(t("save"))}" aria-pressed="${isFav}">${ic("heart")}</button>`;
+      li.querySelector('.fav-btn').onclick = ev => { ev.stopPropagation(); toggleFav(item.id); };
+      li.onclick = () => openShiur(item.id, { scroll: true });
+      li.onkeydown = ev => { if (ev.key === 'Enter' && ev.target === li) openShiur(item.id, { scroll: true }); };
+      frag.appendChild(li);
     });
+    list.appendChild(frag);
   }
+  function setFilter(f) { appState.filter = f; renderList(); }
 
-  function getFullUrl() { return window.location.href.split('?')[0]; }
-
+  // ---------- Sharing ----------
+  function getFullUrl() { return window.location.href.split('?')[0].split('#')[0]; }
+  function copyText(text, msg) {
+    const done = () => showToast(msg);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => legacyCopy(text, done));
+    else legacyCopy(text, done);
+  }
+  function legacyCopy(text, done) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
   function shareLink(withTime) {
-    if (!appState.currentId) return;
-    let url = getFullUrl() + '?v=' + appState.currentId;
-    if(withTime) url += '&t=' + Math.floor(player.getCurrentTime());
-    if(navigator.share) navigator.share({title: 'Weekly Shiur', url: url});
-    else { navigator.clipboard.writeText(url); showToast(t("linkCopied")); }
-    document.getElementById("share-dropdown").classList.remove("active");
+    const item = currentItem(); if (!item) return;
+    let url = getFullUrl() + '?v=' + item.id;
+    if (withTime && player && player.getCurrentTime) url += '&t=' + Math.floor(player.getCurrentTime());
+    $("share-dropdown").classList.remove("active");
+    if (navigator.share) navigator.share({ title: item.title, url }).catch(() => {});
+    else copyText(url, t("linkCopied"));
   }
-
   function shareToWhatsApp() {
-    if (!appState.currentId) return;
-    const item = appState.allData.find(d => d.id === appState.currentId);
-    const text = `🎓 ${item.title}
-
-${getFullUrl()}?v=${appState.currentId}`;
+    const item = currentItem(); if (!item) return;
+    const text = `${item.title}\n${fmtDate(item.pubDate)}\n\n${getFullUrl()}?v=${item.id}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
-    document.getElementById("share-dropdown").classList.remove("active");
+    $("share-dropdown").classList.remove("active");
   }
+  function toggleShareMenu(e) { e.stopPropagation(); $("share-dropdown").classList.toggle("active"); }
+  window.addEventListener('click', () => $("share-dropdown").classList.remove("active"));
 
-  function subscribeEmail(){
-    const input = document.getElementById("email-input"), email = input.value.trim();
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){ showToast(t("emailBad")); return; }
-    const subject = encodeURIComponent(t("emailSubject"));
-    const body = encodeURIComponent(t("emailBodyPrefix") + email);
-    input.value = "";
-    showToast(t("emailSent"));
-    window.location.href = "mailto:mekorchaimsi@gmail.com?subject=" + subject + "&body=" + body;
+  // ---------- Email & notifications ----------
+  function subscribeEmail() {
+    const input = $("email-input"), email = input.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showToast(t("emailBad")); input.focus(); return; }
+    input.value = ""; showToast(t("emailSent"));
+    window.location.href = "mailto:mekorchaimsi@gmail.com?subject=" + encodeURIComponent(t("emailSubject")) + "&body=" + encodeURIComponent(t("emailBodyPrefix") + email);
   }
-  function promptNotifications(){
+  function withOneSignal(fn) { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OneSignal => { try { await fn(OneSignal); } catch (e) {} }); }
+  function pushIsOn(OneSignal) { return !!(OneSignal.Notifications.permission && OneSignal.User.PushSubscription.optedIn); }
+  function refreshNotifUI() { withOneSignal(OneSignal => { const on = pushIsOn(OneSignal); $('notif-btn').classList.toggle('is-on', on); $('notif-btn').setAttribute('aria-pressed', on); }); }
+  function promptNotifications() {
     window.OneSignalDeferred = window.OneSignalDeferred || [];
-    OneSignalDeferred.push(async function(OneSignal){
+    OneSignalDeferred.push(async function (OneSignal) {
       try {
-        if(OneSignal.Notifications.permissionNative === 'denied'){ showToast(t("notifBlocked")); return; }
-        if(OneSignal.Notifications.permission){ showToast(t("notifOn")); return; }
-        await OneSignal.Notifications.requestPermission();
-      } catch(e){ showToast(t("notifBlocked")); }
+        if (OneSignal.Notifications.permissionNative === 'denied') { showToast(t("notifBlocked")); return; }
+        if (pushIsOn(OneSignal)) {
+          if (confirm(t("notifConfirmOff"))) { await OneSignal.User.PushSubscription.optOut(); showToast(t("notifOff")); }
+        } else if (OneSignal.Notifications.permission) {
+          await OneSignal.User.PushSubscription.optIn(); showToast(t("notifOn"));
+        } else {
+          await OneSignal.Notifications.requestPermission();
+          if (OneSignal.Notifications.permission) showToast(t("notifOn"));
+        }
+      } catch (e) { showToast(t("notifBlocked")); }
+      refreshNotifUI();
     });
   }
-  function toggleDrivingMode() { document.getElementById("driving-mode").classList.toggle('active'); }
-  function togglePlay() { player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
-  function seek(s) { player.seekTo(player.getCurrentTime() + s, true); }
-  function openQuoteCreator() { document.getElementById('quote-overlay').classList.add('active'); }
-  function closeOverlay(id) { document.getElementById(id).classList.remove('active'); }
-  function toggleTheme() { const isDark = document.body.classList.toggle("dark-mode"); updateThemeUI(isDark); }
-  function updateThemeUI(isDark) { const btn = document.getElementById('theme-btn'); if(btn) btn.innerHTML = isDark ? ic("sun") + "<span>" + t("lightMode") + "</span>" : ic("moon") + "<span>" + t("darkMode") + "</span>"; const tc = document.querySelector('meta[name="theme-color"]'); if(tc) tc.content = isDark ? "#04151b" : "#0a3442"; localStorage.setItem('theme', isDark ? 'dark' : 'light'); }
-  function applySavedTheme() { const saved = localStorage.getItem('theme'); if(saved === 'dark' || (!saved && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) { document.body.classList.add('dark-mode'); updateThemeUI(true); } }
-  function toggleFav(id) { appState.favorites.has(id) ? appState.favorites.delete(id) : appState.favorites.add(id); appState.save(); renderList(); }
-  function toggleFavFilter() { appState.showFavoritesOnly = !appState.showFavoritesOnly; document.getElementById("fav-filter-btn").classList.toggle('active'); renderList(); }
-  function setSpeed(s, btn) { if(player && player.setPlaybackRate) { player.setPlaybackRate(s); document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); } }
-  function insertTimestamp() { if(!player || !player.getCurrentTime) return; const t = Math.floor(player.getCurrentTime()), ts = `[${Math.floor(t/60)}:${(t%60).toString().padStart(2,'0')}] `; document.getElementById("notes-input").value += ts; appState.save(); }
-  function toggleNoteMode() { appState.isNoteEditMode = !appState.isNoteEditMode; const input = document.getElementById("notes-input"), display = document.getElementById("notes-display"), btn = document.getElementById("note-mode-btn"); if(appState.isNoteEditMode) { input.style.display = "block"; display.style.display = "none"; } else { updateNotesDisplay(input.value); input.style.display = "none"; display.style.display = "block"; } updateNoteBtnUI(); }
-  function updateNotesDisplay(text) { const html = text.replace(/\[(\d+):(\d+)\]/g, (match, m, s) => `<span class="ts-link" onclick="player.seekTo(${parseInt(m)*60+parseInt(s)}, true)">${match}</span>`); document.getElementById("notes-display").innerHTML = html || t("noNotes"); }
-  function exportNotes() { const text = document.getElementById("notes-input").value; if(!text) { showToast(t("noNotesExport")); return; } const blob = new Blob([text], {type: "text/plain"}), a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "shiur_notes.txt"; a.click(); }
-  function resumeLast() { const last = localStorage.getItem('lastWatched'); if (last && appState.allData.some(d => d.id === last)) { playVideo(last, true); showToast(t("resuming")); } }
-  function toggleAutoPlay() { appState.autoPlay = !appState.autoPlay; appState.save(); updateAutoPlayUI(); showToast(t(appState.autoPlay ? "autoplayOn" : "autoplayOff")); }
-  function updateAutoPlayUI() { const btn = document.getElementById('autoplay-toggle'); if(btn) { btn.innerHTML = ic("skip") + "<span>" + t("autoplay") + "</span>"; btn.classList.toggle('active', appState.autoPlay); btn.setAttribute("aria-pressed", appState.autoPlay); btn.title = t(appState.autoPlay ? "autoplayOn" : "autoplayOff"); } }
-  function toggleManualComplete() { if(appState.currentId) { if(appState.completed.has(appState.currentId)) appState.completed.delete(appState.currentId); else { appState.completed.add(appState.currentId); confetti(); } appState.save(); renderList(); updateManualBtnUI(); } }
-  function updateManualBtnUI() { const btn = document.getElementById('btn-mark-done'); if(btn) { const d = appState.completed.has(appState.currentId); btn.innerHTML = d ? ic("check-circle") + "<span>" + t("doneState") + "</span>" : ic("circle") + "<span>" + t("markDone") + "</span>"; btn.classList.toggle("is-done", d); } }
-  function openStats() { const s = appState.stats; document.getElementById('stat-streak').textContent = s.streak; document.getElementById('stat-hours').textContent = (s.totalSeconds/3600).toFixed(1); document.getElementById('stat-completed').textContent = appState.completed.size; document.getElementById('stats-overlay').classList.add('active'); }
-  function showToast(m) { const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3000); }
-  function toggleShareMenu(e) { e.stopPropagation(); document.getElementById("share-dropdown").classList.toggle("active"); }
-  window.onclick = () => { document.getElementById("share-dropdown").classList.remove("active"); };
-  function updateLiveProgressBar(t, dur) { const bar = document.querySelector(`.item[data-id="${appState.currentId}"] .item-progress-fill`); if(bar && dur > 0) bar.style.width = (t/dur)*100 + '%'; }
-  function updateStreak() { const today = new Date().toISOString().split('T')[0]; if (appState.stats.lastVisit !== today) { if (appState.stats.dailySeconds >= 120) { const yesterday = new Date(Date.now()-86400000).toISOString().split('T')[0]; appState.stats.streak = (appState.stats.lastVisit === yesterday) ? appState.stats.streak + 1 : 1; } appState.stats.dailySeconds = 0; appState.stats.lastVisit = today; appState.save(); } }
-  function generateAndShareQuote() {
-    const text = document.getElementById('quote-text').value; if(!text.trim()) return;
-    const canvas = document.createElement('canvas'); canvas.width = 1080; canvas.height = 1080; const ctx = canvas.getContext('2d');
-    const grad = ctx.createLinearGradient(0,0,1080,1080); grad.addColorStop(0, '#1e3a8a'); grad.addColorStop(1, '#1e40af'); ctx.fillStyle = grad; ctx.fillRect(0,0,1080,1080);
-    ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 35; ctx.strokeRect(45,45,990,990);
-    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 70px "Frank Ruhl Libre", serif'; ctx.textAlign = 'center'; wrapText(ctx, `"${text}"`, 540, 480, 900, 95);
-    ctx.fillStyle = '#93c5fd'; ctx.font = '50px Inter'; ctx.fillText("Rabbi Zish Kohn", 540, 880);
-    ctx.font = '32px Inter'; ctx.fillStyle = 'rgba(255,255,255,0.6)'; ctx.fillText("Mekor Chaim Staten Island", 540, 940);
-    canvas.toBlob(b => { const f = new File([b], "quote.png", {type: "image/png"}); if(navigator.share) navigator.share({files:[f]}).catch(console.error); });
+  withOneSignal(OneSignal => {
+    OneSignal.Notifications.addEventListener('permissionChange', refreshNotifUI);
+    OneSignal.User.PushSubscription.addEventListener('change', refreshNotifUI);
+    refreshNotifUI();
+  });
+
+  // ---------- Controls ----------
+  function toggleDrivingMode() { $("driving-mode").classList.toggle('active'); updateAudioUI(); }
+  function togglePlay() { if (!player || !player.getPlayerState) return; player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
+  function seek(s) { if (!player || !player.getCurrentTime) return; player.seekTo(Math.max(0, player.getCurrentTime() + s), true); setTimeout(updateAudioUI, 150); }
+  function seekFromBar(ev) {
+    if (!player || !player.getDuration) return; const dur = player.getDuration(); if (!dur) return;
+    const r = $('dm-bar').getBoundingClientRect(); player.seekTo(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * dur, true); setTimeout(updateAudioUI, 150);
   }
-  function wrapText(ctx, text, x, y, maxWidth, lineHeight) { const words = text.split(' '); let line = ''; for(let n = 0; n < words.length; n++) { let testLine = line + words[n] + ' '; if (ctx.measureText(testLine).width > maxWidth) { ctx.fillText(line, x, y); line = words[n] + ' '; y += lineHeight; } else line = testLine; } ctx.fillText(line, x, y); }
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; setTimeout(() => { document.getElementById('install-banner').style.display = 'flex'; }, 4000); });
-  async function installApp() { if (!deferredPrompt) return; deferredPrompt.prompt(); const { outcome } = await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('install-banner').style.display = 'none'; }
+  function updateAudioUI() {
+    if (!$('driving-mode').classList.contains('active')) return;
+    const id = appState.currentId;
+    const cur = (player && player.getCurrentTime && appState.playerReady) ? player.getCurrentTime() : (appState.progress[id] || 0);
+    const dur = (player && player.getDuration && appState.playerReady && player.getDuration()) || appState.durations[id] || 0;
+    $('dm-cur').textContent = fmtTime(cur); $('dm-dur').textContent = dur ? fmtTime(dur) : '–:––';
+    $('dm-fill').style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + '%';
+  }
+  function setSpeed(s) { appState.speed = s; appState.save(); if (player && player.setPlaybackRate) player.setPlaybackRate(s); renderPlayerMeta(); }
+  function cycleSpeed() { setSpeed(SPEEDS[(SPEEDS.indexOf(appState.speed) + 1) % SPEEDS.length]); }
+  function closeOverlay(id) { $(id).classList.remove('active'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.overlay.active').forEach(o => o.classList.remove('active')); });
+
+  function toggleTheme() { const isDark = document.body.classList.toggle("dark-mode"); localStorage.setItem('theme', isDark ? 'dark' : 'light'); updateThemeUI(); }
+  function updateThemeUI() {
+    const isDark = document.body.classList.contains('dark-mode'), btn = $('theme-btn');
+    const label = t(isDark ? "lightMode" : "darkMode");
+    btn.innerHTML = ic(isDark ? "sun" : "moon") + "<span>" + label + "</span>"; btn.setAttribute('aria-label', label); btn.title = label;
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = isDark ? "#081f27" : "#0c3d4c";
+  }
+  function toggleFav(id) { if (!id) return; appState.favorites.has(id) ? appState.favorites.delete(id) : appState.favorites.add(id); appState.save(); renderList(); renderPlayerMeta(); }
+  function resumeLast() {
+    const last = localStorage.getItem('lastWatched');
+    if (last && last !== appState.currentId && appState.allData.some(d => d.id === last)) { openShiur(last, { scroll: true }); showToast(t("resuming")); }
+    else if (appState.currentId && player && player.playVideo) { player.playVideo(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  }
+  function toggleAutoPlay() { appState.autoPlay = !appState.autoPlay; appState.save(); updateAutoPlayUI(); showToast(t(appState.autoPlay ? "autoplayOn" : "autoplayOff")); }
+  function updateAutoPlayUI() { const btn = $('autoplay-toggle'); btn.classList.toggle('is-on', appState.autoPlay); btn.setAttribute("aria-pressed", appState.autoPlay); }
+  function toggleManualComplete() {
+    const id = appState.currentId; if (!id) return;
+    if (appState.completed.has(id)) { appState.completed.delete(id); appState.save(); renderList(); renderPlayerMeta(); } else markCompleted(id);
+  }
+  function openStats() {
+    const s = appState.stats, total = appState.allData.length, done = appState.allData.filter(d => appState.completed.has(d.id)).length;
+    $('stat-streak').textContent = currentStreak();
+    $('stat-hours').textContent = (s.totalSeconds / 3600).toFixed(1);
+    $('stat-completed').textContent = appState.completed.size;
+    $('stat-progress-text').textContent = total ? t('statsOf').replace('{a}', done).replace('{b}', total) : '';
+    $('stats-overlay').classList.add('active');
+    $('stat-progress-fill').style.width = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('stat-progress-fill').style.width = (total ? done / total * 100 : 0) + '%'; }));
+  }
+  let toastTimer;
+  function showToast(m) { const el = $("toast"); el.textContent = m; el.classList.add("show"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2800); }
+
+  // ---------- Notes ----------
+  let noteTimer, savedTimer;
+  function saveNotesNow() {
+    const id = appState.currentId; if (!id) return;
+    const v = $("notes-input").value;
+    if (v) appState.notes[id] = v; else delete appState.notes[id];
+    appState.save();
+    $('save-state').classList.add('show'); clearTimeout(savedTimer); savedTimer = setTimeout(() => $('save-state').classList.remove('show'), 1600);
+  }
+  $("notes-input").addEventListener('input', () => { clearTimeout(noteTimer); noteTimer = setTimeout(saveNotesNow, 450); });
+  function insertTimestamp() {
+    if (!player || !player.getCurrentTime) return;
+    if (!appState.isNoteEditMode) toggleNoteMode();
+    const sec = Math.floor(player.getCurrentTime()), ts = `[${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}] `;
+    const el = $("notes-input"), a = el.selectionStart ?? el.value.length, b = el.selectionEnd ?? el.value.length;
+    const lead = (a > 0 && el.value[a - 1] !== '\n') ? '\n' : '';
+    el.value = el.value.slice(0, a) + lead + ts + el.value.slice(b);
+    el.focus(); el.selectionStart = el.selectionEnd = a + lead.length + ts.length;
+    saveNotesNow();
+  }
+  function updateNoteBtnUI() { $('note-mode-btn').innerHTML = appState.isNoteEditMode ? ic("eye") + "<span>" + t("view") + "</span>" : ic("pencil") + "<span>" + t("edit") + "</span>"; }
+  function toggleNoteMode() {
+    appState.isNoteEditMode = !appState.isNoteEditMode;
+    const input = $("notes-input"), display = $("notes-display");
+    if (appState.isNoteEditMode) { input.style.display = "block"; display.style.display = "none"; }
+    else { updateNotesDisplay(input.value); input.style.display = "none"; display.style.display = "block"; }
+    updateNoteBtnUI();
+  }
+  function updateNotesDisplay(text) {
+    const d = $("notes-display");
+    d.classList.toggle('is-empty', !text);
+    d.innerHTML = text ? esc(text).replace(/\[(\d+):(\d{2})\]/g, (m, mm, ss) => `<span class="ts-link" onclick="seekTo(${parseInt(mm) * 60 + parseInt(ss)})">${m}</span>`) : esc(t("noNotes"));
+  }
+  function seekTo(s) { if (player && player.seekTo) { player.seekTo(s, true); if (player.playVideo) player.playVideo(); } }
+  function exportNotes() {
+    const text = $("notes-input").value, item = currentItem();
+    if (!text) { showToast(t("noNotesExport")); return; }
+    const head = item ? item.title + '\n' + fmtDate(item.pubDate) + '\n' + getFullUrl() + '?v=' + item.id + '\n\n' : '';
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([head + text], { type: "text/plain;charset=utf-8" }));
+    a.download = "shiur-notes" + (item ? '-' + item.pubDate.slice(0, 10) : '') + ".txt"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  // ---------- Quote card studio ----------
+  const QUOTE_STYLES = {
+    ink:       { bg: ['#0f4657', '#082c38'], text: '#f7f1e3', accent: '#d9b064', soft: 'rgba(247,241,227,0.66)', frame: 'rgba(217,176,100,0.55)', wave: 'rgba(247,241,227,0.13)' },
+    parchment: { bg: ['#f8f2e4', '#ece2cc'], text: '#17262b', accent: '#166e8a', soft: 'rgba(23,38,43,0.62)',   frame: 'rgba(23,38,43,0.34)',    wave: 'rgba(22,110,138,0.2)' },
+    night:     { bg: ['#16191a', '#090b0c'], text: '#f1ead9', accent: '#cba660', soft: 'rgba(241,234,217,0.58)', frame: 'rgba(203,166,96,0.5)',   wave: 'rgba(203,166,96,0.16)' },
+    tide:      { bg: ['#1a7c9b', '#0e566e'], text: '#ffffff', accent: '#ffe2a6', soft: 'rgba(255,255,255,0.76)', frame: 'rgba(255,255,255,0.4)',  wave: 'rgba(255,255,255,0.2)' }
+  };
+  const quoteState = { style: localStorage.getItem('mc_quote_style') || 'ink', format: 'square' };
+  if (!QUOTE_STYLES[quoteState.style]) quoteState.style = 'ink';
+  const isHeb = s => /[֐-׿]/.test(s);
+
+  function renderQuoteStyles() {
+    $('quote-styles').innerHTML = Object.keys(QUOTE_STYLES).map(k => { const s = QUOTE_STYLES[k];
+      return `<button class="swatch ${k === quoteState.style ? 'active' : ''}" onclick="setQuoteStyle('${k}')" aria-pressed="${k === quoteState.style}"><i style="background:linear-gradient(${s.bg[0]},${s.bg[1]});color:${s.accent}">“</i>${esc(t('style' + k[0].toUpperCase() + k.slice(1)))}</button>`; }).join('');
+    document.querySelectorAll('#quote-formats button').forEach(b => b.classList.toggle('active', b.dataset.fmt === quoteState.format));
+  }
+  function setQuoteStyle(k) { quoteState.style = k; localStorage.setItem('mc_quote_style', k); renderQuoteStyles(); drawQuote(); }
+  function setQuoteFormat(f) { quoteState.format = f; renderQuoteStyles(); drawQuote(); }
+  function openQuoteCreator() {
+    const n = $('notes-input'), sel = n.value.substring(n.selectionStart || 0, n.selectionEnd || 0).replace(/\[\d+:\d{2}\]\s*/g, '').trim();
+    if (sel) $('quote-text').value = sel.slice(0, 280);
+    $('quote-overlay').classList.add('active');
+    $('quote-copy').style.display = (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) ? '' : 'none';
+    renderQuoteStyles(); drawQuote();
+    const sample = $('quote-text').value || 'Aא';
+    if (document.fonts && document.fonts.load) Promise.all([
+      document.fonts.load('500 60px "Frank Ruhl Libre"', sample), document.fonts.load('700 60px "Frank Ruhl Libre"', sample + 'Rabbi Zish Kohn הרב זיש כהן'),
+      document.fonts.load('900 60px "Frank Ruhl Libre"', '“״'), document.fonts.load('600 24px Inter', 'A'), document.fonts.load('600 24px Heebo', 'א')
+    ]).then(drawQuote).catch(() => {});
+  }
+
+  function wrapLines(ctx, text, maxWidth) {
+    const out = [];
+    text.split(/\n/).forEach(par => {
+      let line = '';
+      par.split(/\s+/).filter(Boolean).forEach(word => {
+        while (ctx.measureText(word).width > maxWidth && word.length > 1) {   // break a word that is wider than the card
+          let cut = word.length - 1; while (cut > 1 && ctx.measureText(word.slice(0, cut)).width > maxWidth) cut--;
+          if (line) { out.push(line); line = ''; } out.push(word.slice(0, cut)); word = word.slice(cut);
+        }
+        const test = line ? line + ' ' + word : word;
+        if (ctx.measureText(test).width > maxWidth && line) { out.push(line); line = word; } else line = test;
+      });
+      if (line) out.push(line);
+    });
+    return out;
+  }
+  function spaced(ctx, text, x, y, spacing) {   // centred, letter-spaced caption
+    if ('letterSpacing' in ctx) { ctx.letterSpacing = spacing + 'px'; ctx.fillText(text, x + spacing / 2, y); ctx.letterSpacing = '0px'; }
+    else ctx.fillText(text, x, y);
+  }
+
+  function drawQuote() {
+    const cv = $('quote-canvas'), story = quoteState.format === 'story', W = 1080, H = story ? 1920 : 1080;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    const ctx = cv.getContext('2d'), S = QUOTE_STYLES[quoteState.style];
+    const raw = $('quote-text').value.replace(/\s+\n/g, '\n').trim();
+    $('quote-count').textContent = $('quote-text').value.length + ' / 280';
+    const text = raw || t('quoteEmpty'), heb = raw ? isHeb(raw) : lang() === 'he';
+    const serif = '"Frank Ruhl Libre", "Times New Roman", serif', sans = heb ? 'Heebo, Inter, sans-serif' : 'Inter, Heebo, sans-serif';
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.direction = heb ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+
+    // ground
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, S.bg[0]); g.addColorStop(1, S.bg[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // double-rule frame, as on the title page of a sefer
+    const m = 52; ctx.strokeStyle = S.frame;
+    ctx.lineWidth = 3; ctx.strokeRect(m, m, W - 2 * m, H - 2 * m);
+    ctx.lineWidth = 1.5; ctx.strokeRect(m + 14, m + 14, W - 2 * (m + 14), H - 2 * (m + 14));
+
+    // waves from the logo, rising from the foot of the card
+    ctx.save(); ctx.beginPath(); ctx.rect(m + 15, m + 15, W - 2 * (m + 15), H - 2 * (m + 15)); ctx.clip();
+    ctx.strokeStyle = S.wave; ctx.lineWidth = 2.5;
+    const waveTop = H - (story ? 300 : 190);
+    for (let k = 0; k < (story ? 8 : 5); k++) {
+      const y0 = waveTop + k * 26; ctx.globalAlpha = 0.35 + k * 0.13 > 1 ? 1 : 0.35 + k * 0.13; ctx.beginPath();
+      for (let x = 0; x <= W; x += 8) { const y = y0 + Math.sin((x + k * 54) / 190 * Math.PI * 2) * 9; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+    }
+    ctx.restore(); ctx.globalAlpha = 1;
+
+    // masthead line
+    const topY = story ? 250 : 150;
+    ctx.fillStyle = S.soft; ctx.font = `600 ${(heb ? 30 : 24) + (story ? 4 : 0)}px ${sans}`;
+    spaced(ctx, heb ? 'מקור חיים · סטטן איילנד' : 'MEKOR CHAIM  ·  STATEN ISLAND', W / 2, topY, heb ? 2 : 7);
+
+    // attribution block, anchored above the waves
+    const item = currentItem(), nameY = H - (story ? 440 : 262);
+    ctx.fillStyle = S.accent; ctx.fillRect(W / 2 - 36, nameY - 76, 72, 3);
+    ctx.fillStyle = S.text; ctx.font = `700 ${(heb ? 50 : 46) + (story ? 12 : 0)}px ${serif}`;
+    ctx.fillText(heb ? 'הרב זיש כהן' : 'Rabbi Zish Kohn', W / 2, nameY);
+    ctx.fillStyle = S.soft; ctx.font = `500 ${(heb ? 28 : 23) + (story ? 4 : 0)}px ${sans}`;
+    const subline = heb ? 'שיעור שבועי' + (item ? ' · ' + hebDate(item.pubDate, 'he') : '') : ('Weekly shiur' + (item ? ' · ' + fmtDate(item.pubDate, 'en') : '')).toUpperCase();
+    spaced(ctx, subline, W / 2, nameY + (story ? 58 : 50), heb ? 1 : 4);
+
+    // quote, fitted to the space between masthead and attribution
+    const regionTop = topY + 60, regionBottom = nameY - 120, regionH = regionBottom - regionTop, maxW = W - 2 * (story ? 150 : 160);
+    const ornH = 96, gap = 34; let size = story ? 92 : 80, lines, lh;
+    const weight = raw.length > 90 ? 500 : 700;
+    for (; size >= 30; size -= 2) {
+      ctx.font = `${weight} ${size}px ${serif}`; lh = size * (heb ? 1.42 : 1.34); lines = wrapLines(ctx, text, maxW);
+      if (ornH + gap + lines.length * lh <= regionH) break;
+    }
+    const blockH = ornH + gap + lines.length * lh, startY = regionTop + (regionH - blockH) / 2;
+    ctx.fillStyle = S.accent; ctx.font = `900 230px ${serif}`; ctx.textBaseline = 'top';
+    ctx.fillText(heb ? '״' : '“', W / 2, startY - (heb ? 26 : 34));
+    ctx.textBaseline = 'alphabetic'; ctx.font = `${weight} ${size}px ${serif}`; ctx.fillStyle = raw ? S.text : S.soft;
+    lines.forEach((ln, i) => ctx.fillText(ln, W / 2, startY + ornH + gap + i * lh + size * 0.86));
+  }
+
+  function quoteBlob() { drawQuote(); return new Promise(res => $('quote-canvas').toBlob(res, 'image/png')); }
+  function quoteReady() { if ($('quote-text').value.trim()) return true; showToast(t('quoteNeedText')); $('quote-text').focus(); return false; }
+  async function downloadQuote(silent) {
+    if (!quoteReady()) return; const blob = await quoteBlob();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'mekor-chaim-quote.png'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000); if (!silent) showToast(t('imgSaved'));
+  }
+  async function shareQuote() {
+    if (!quoteReady()) return; const blob = await quoteBlob(), file = new File([blob], 'mekor-chaim-quote.png', { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); } catch (e) {} }
+    else downloadQuote();
+  }
+  async function copyQuote() {
+    if (!quoteReady()) return;
+    try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': quoteBlob() })]); showToast(t('imgCopied')); }
+    catch (e) { try { const b = await quoteBlob(); await navigator.clipboard.write([new ClipboardItem({ 'image/png': b })]); showToast(t('imgCopied')); } catch (e2) { showToast(t('copyFail')); } }
+  }
+
+  // ---------- Install ----------
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; if (sessionStorage.getItem('mc_install_dismissed')) return; setTimeout(() => { if (deferredPrompt) $('install-banner').style.display = 'flex'; }, 4000); });
+  async function installApp() { if (!deferredPrompt) return; deferredPrompt.prompt(); try { await deferredPrompt.userChoice; } catch (e) {} deferredPrompt = null; $('install-banner').style.display = 'none'; }
+  function dismissInstall() { $('install-banner').style.display = 'none'; try { sessionStorage.setItem('mc_install_dismissed', '1'); } catch (e) {} }
+  window.addEventListener('appinstalled', () => { $('install-banner').style.display = 'none'; });
+
+  // ---------- Boot ----------
+  function persist() { clearTimeout(noteTimer); if (appState.currentId && $('notes-input').value !== (appState.notes[appState.currentId] || '')) saveNotesNow(); else appState.save(); }
+  window.addEventListener('pagehide', persist);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') persist(); });
+  applyLang(lang());
+  maybeStart();
+  fetchAllData();
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./OneSignalSDKWorker.js').catch(() => {});
 </script>
-<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </body>
 </html>
