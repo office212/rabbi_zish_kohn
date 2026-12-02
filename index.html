@@ -231,21 +231,6 @@
     .notes-display.is-empty { color: var(--muted); }
     .ts-link { color: var(--teal); font-weight: 600; cursor: pointer; background: var(--teal-tint); padding: 1px 6px; border-radius: 5px; font-variant-numeric: tabular-nums; }
 
-    /* ---- Shabbos + ask ---- */
-    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .tile { padding: 22px; display: flex; flex-direction: column; gap: 6px; }
-    .tile .btn { margin-top: auto; align-self: flex-start; }
-    .tile .soft { margin-bottom: 14px; }
-    .shabbos { background: radial-gradient(130% 100% at 0% 0%, #11495b, #062029); color: var(--stage-ink); border-color: rgba(220, 183, 104, 0.5); position: relative; overflow: hidden; }
-    .shabbos::after { content: ""; position: absolute; inset: auto 0 0 0; height: 46px; background: var(--wave) 0 100% / 120px 20px; opacity: 0.8; pointer-events: none; }
-    .shabbos .eyebrow { color: var(--gold-2); }
-    .shabbos .h-serif { font-size: 1.5rem; }
-    .zman { display: flex; gap: 26px; margin-top: 12px; position: relative; z-index: 1; padding-bottom: 14px; }
-    .zman div { display: flex; flex-direction: column; }
-    .zman b { font-family: var(--serif); font-size: 1.45rem; font-weight: 700; color: var(--gold-1); font-variant-numeric: tabular-nums; line-height: 1.2; direction: ltr; }
-    .zman span { font-size: 0.78rem; color: var(--stage-soft); display: inline-flex; align-items: center; gap: 5px; }
-    .shabbos .src { font-size: 0.7rem; color: var(--stage-soft); position: relative; z-index: 1; }
-
     .email-card { padding: 22px; display: flex; gap: 14px 28px; align-items: center; justify-content: space-between; }
     .email-row { display: flex; gap: 8px; flex: 0 1 400px; min-width: 0; }
     #email-input { flex: 1; min-width: 0; }
@@ -402,6 +387,10 @@
     .dm-btn.play { width: 116px; height: 116px; background: var(--foil); color: #0a2a34; border: none; box-shadow: 0 16px 40px -14px rgba(220, 183, 104, 0.8); }
     .dm-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .dm-pill { background: transparent; color: #fff; padding: 12px 20px; border-radius: 999px; border: 1px solid rgba(246, 240, 226, 0.3); font-weight: 600; font-size: 0.92rem; min-width: 84px; font-variant-numeric: tabular-nums; display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
+    .dm-note { font-size: 0.84rem; color: rgba(246, 240, 226, 0.66); max-width: 420px; margin-top: 22px; line-height: 1.5; text-wrap: balance; }
+    #dark-screen { position: fixed; inset: 0; z-index: 10002; background: #000; display: none; align-items: center; justify-content: center; text-align: center; padding: 30px; color: rgba(255, 255, 255, 0.28); font-size: 0.9rem; cursor: pointer; }
+    #dark-screen.active { display: flex; }
+    #dark-screen .ic { display: block; margin: 0 auto 12px; font-size: 1.6rem; }
     .dm-pill.is-on { border-color: var(--gold-2); color: var(--gold-1); }
 
     /* ---- Mini player, banner, toast ---- */
@@ -480,7 +469,6 @@
       .tab { padding: 12px 10px 13px; flex: 1; justify-content: center; }
       .tool-btn { padding: 8px 9px; flex: 1; justify-content: center; }
       .notes-tools { width: 100%; }
-      .duo { grid-template-columns: 1fr; gap: 16px; }
       .email-card { flex-direction: column; align-items: stretch; padding: 20px 18px; }
       .email-row { flex: none; }
       .item { padding: 11px 12px; gap: 12px; }
@@ -582,10 +570,14 @@
   </div>
   <div class="dm-row">
     <button class="dm-pill" id="dm-speed" onclick="cycleSpeed()">1×</button>
+    <button class="dm-pill" id="dm-dark" onclick="darkScreen(true)"><svg class="ic"><use href="#i-phone"/></svg><span data-i18n="darkScreen">Dark screen</span></button>
     <button class="dm-pill" id="dm-sleep" onclick="cycleSleep()"><svg class="ic"><use href="#i-moon"/></svg><span id="dm-sleep-label"></span></button>
     <button class="dm-pill" onclick="toggleDrivingMode()"><span data-i18n="exitMode">Exit</span></button>
   </div>
+  <p class="dm-note" id="dm-note"></p>
 </div>
+
+<div id="dark-screen" onclick="darkTap()"><div><svg class="ic"><use href="#i-headphones"/></svg><span data-i18n="darkHint">Playing. Tap twice to light the screen.</span></div></div>
 
 <!-- My learning -->
 <div id="stats-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('stats-overlay')">
@@ -653,25 +645,6 @@
     <h3 data-i18n="myNotes">My notes</h3>
     <div class="lib-list" id="lib-list"></div>
     <div class="modal-actions" id="lib-actions"><button class="btn" onclick="exportAllNotes()"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="exportAll">Download all notes</span></button></div>
-  </div>
-</div>
-
-<!-- Ask a question -->
-<div id="ask-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('ask-overlay')">
-  <div class="modal" role="dialog" aria-modal="true">
-    <button onclick="closeOverlay('ask-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
-    <div class="eyebrow" data-i18n="askEyebrow">Q&amp;A</div>
-    <h3 data-i18n="askTitle">Ask the Rabbi</h3>
-    <p class="soft" style="margin-top:6px" data-i18n="askHelp">Write your question and we'll open your email, ready to send.</p>
-    <div class="form">
-      <textarea id="ask-text" class="field" dir="auto" rows="5" data-i18n-ph="askPh" placeholder="Your question…"></textarea>
-      <input id="ask-name" class="field" dir="auto" autocomplete="name" data-i18n-ph="askNamePh" placeholder="Your name (optional)">
-      <label class="check"><input type="checkbox" id="ask-ref" checked><span data-i18n="askRef">Mention the shiur I'm watching</span></label>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-primary" onclick="sendQuestion()"><svg class="ic"><use href="#i-mail"/></svg><span data-i18n="askSend">Send by email</span></button>
-      <button class="btn" style="flex:0 1 auto" onclick="copyQuestion()"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span></button>
-    </div>
   </div>
 </div>
 
@@ -839,24 +812,6 @@
       <div class="pane" id="pane-about" hidden><div class="about-text" id="about-text" dir="auto"></div></div>
     </section>
 
-    <div class="duo">
-      <section class="card tile shabbos" id="shabbos-card" hidden>
-        <div class="eyebrow" data-i18n="shabbosEyebrow">This Shabbos</div>
-        <div class="h-serif" id="shabbos-parsha" dir="auto"></div>
-        <div class="zman">
-          <div id="z-candles"><span><svg class="ic"><use href="#i-flame"/></svg><span data-i18n="candles">Candle lighting</span></span><b id="z-candles-t"></b></div>
-          <div id="z-havdalah"><span><svg class="ic"><use href="#i-star"/></svg><span data-i18n="havdalah">Havdalah</span></span><b id="z-havdalah-t"></b></div>
-        </div>
-        <div class="src" data-i18n="shabbosSrc">Staten Island, NY · times from Hebcal</div>
-      </section>
-      <section class="card tile">
-        <div class="eyebrow" data-i18n="askEyebrow">Q&amp;A</div>
-        <div class="h-serif" data-i18n="askCardTitle">Have a question for the Rabbi?</div>
-        <div class="soft" data-i18n="askCardSub">Send it in — it may be answered in an upcoming shiur.</div>
-        <button class="btn btn-primary" onclick="openAsk()"><svg class="ic"><use href="#i-chat"/></svg><span data-i18n="askBtn">Ask a question</span></button>
-      </section>
-    </div>
-
     <section class="card email-card">
       <div>
         <div class="h-serif" data-i18n="emailTitle">Email updates</div>
@@ -905,7 +860,6 @@
 <script>
   const API_KEY = "AIzaSyCTwayKPsc9hlF-ewhl_23DB8fbG7N3k4I", PLAYLIST_ID = "PL5_QJLfJsSyaMFbbQVSWX5TY6nL0Snm3q";
   const CONTACT_EMAIL = "mekorchaimsi@gmail.com";
-  const SHABBOS_URL = "https://www.hebcal.com/shabbat?cfg=json&zip=10314&M=on&leyning=off";
   const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
 
   const I18N = {
@@ -915,7 +869,8 @@
       older:"Previous", newer:"Next", speed:"Speed",
       autoplayOn:"The next shiur will play automatically", autoplayOff:"Autoplay is off",
       darkMode:"Dark", lightMode:"Light", themeAuto:"Auto", installTitle:"Install the app", installSub:"One tap from your home screen.", installBtn:"Install",
-      noShiur:"No shiur playing", exitMode:"Exit", sleepOff:"Sleep timer", sleepEnd:"End of shiur", sleepDone:"Sleep timer — paused. Good night!", sleepSet:"Pauses in {m} min", sleepSetEnd:"Pauses when this shiur ends", sleepCleared:"Sleep timer off",
+      noShiur:"No shiur playing", exitMode:"Exit", darkScreen:"Dark screen", darkHint:"Playing. Tap twice to light the screen.",
+      noteAudio:"Audio only — keeps playing when you turn the screen off.", noteVideo:"This shiur plays through YouTube, which stops when the phone locks. Tap “Dark screen” and leave the phone as it is — the shiur keeps playing.", sleepOff:"Sleep timer", sleepEnd:"End of shiur", sleepDone:"Sleep timer — paused. Good night!", sleepSet:"Pauses in {m} min", sleepSetEnd:"Pauses when this shiur ends", sleepCleared:"Sleep timer off",
       myStats:"My learning", streak:"Day streak", hours:"Hours learned", completed:"Completed", thisWeek:"Last 7 days", weekTotal:"{m} min", allProgress:"All shiurim", milestones:"Milestones",
       statsOf:"{a} of {b}", shiurNo:"Shiur", minDay:"{m} min",
       b1:"First shiur", b5:"5 shiurim", b10:"10 shiurim", b25:"25 shiurim", bStreak:"7-day streak", bHours:"10 hours",
@@ -933,10 +888,6 @@
       backup:"Save a backup", backupSub:"Keeps your notes, progress and saved shiurim in a file.", restore:"Restore from a backup", restoreSub:"For a new phone or computer.",
       backupDone:"Backup saved to your downloads", restoreConfirm:"Replace what's on this device with the backup?", restoreBad:"That file isn't a backup from this app",
       notesCount:"{n} shiurim with notes", libEmpty:"You haven't written any notes yet. Open a shiur and start writing — notes save by themselves.", exportAll:"Download all notes",
-      askEyebrow:"Q&A", askTitle:"Ask the Rabbi", askHelp:"Write your question and we'll open your email, ready to send.", askPh:"Your question…", askNamePh:"Your name (optional)",
-      askRef:"Mention the shiur I'm watching", askSend:"Send by email", askNeed:"Write your question first", askSubject:"A question for Rabbi Kohn's shiur", askAbout:"About the shiur", askFrom:"From",
-      askCardTitle:"Have a question for the Rabbi?", askCardSub:"Send it in — it may be answered in an upcoming shiur.", askBtn:"Ask a question",
-      shabbosEyebrow:"This Shabbos", candles:"Candle lighting", havdalah:"Havdalah", shabbosSrc:"Staten Island, NY · times from Hebcal",
       emailTitle:"Email updates", emailSub:"Get an email when a new shiur is published.", emailPh:"Your email address", emailBtn:"Subscribe",
       emailBad:"Enter a valid email address", emailSubject:"New subscriber — shiur email updates",
       emailBodyPrefix:"Please add this email to the distribution list: ", emailSent:"Opening your email app — press send!",
@@ -961,7 +912,8 @@
       older:"הקודם", newer:"הבא", speed:"מהירות",
       autoplayOn:"השיעור הבא יתנגן אוטומטית", autoplayOff:"ניגון אוטומטי כבוי",
       darkMode:"כהה", lightMode:"בהיר", themeAuto:"אוטומטי", installTitle:"התקנת האפליקציה", installSub:"בלחיצה אחת ממסך הבית.", installBtn:"התקן",
-      noShiur:"אין שיעור מתנגן", exitMode:"יציאה", sleepOff:"טיימר שינה", sleepEnd:"סוף השיעור", sleepDone:"טיימר שינה — הושהה. לילה טוב!", sleepSet:"יושהה בעוד {m} דק׳", sleepSetEnd:"יושהה בסוף השיעור", sleepCleared:"טיימר השינה כבוי",
+      noShiur:"אין שיעור מתנגן", exitMode:"יציאה", darkScreen:"מסך חשוך", darkHint:"מתנגן. הקישו פעמיים כדי להאיר את המסך.",
+      noteAudio:"שמע בלבד — ממשיך להתנגן גם כשמכבים את המסך.", noteVideo:"השיעור הזה מתנגן דרך יוטיוב, שנעצר כשהטלפון ננעל. לחצו על ״מסך חשוך״ והשאירו את הטלפון כמו שהוא — השיעור ימשיך להתנגן.", sleepOff:"טיימר שינה", sleepEnd:"סוף השיעור", sleepDone:"טיימר שינה — הושהה. לילה טוב!", sleepSet:"יושהה בעוד {m} דק׳", sleepSetEnd:"יושהה בסוף השיעור", sleepCleared:"טיימר השינה כבוי",
       myStats:"הלימוד שלי", streak:"רצף ימים", hours:"שעות לימוד", completed:"הושלמו", thisWeek:"7 הימים האחרונים", weekTotal:"{m} דק׳", allProgress:"כל השיעורים", milestones:"אבני דרך",
       statsOf:"{a} מתוך {b}", shiurNo:"שיעור", minDay:"{m} דק׳",
       b1:"שיעור ראשון", b5:"5 שיעורים", b10:"10 שיעורים", b25:"25 שיעורים", bStreak:"רצף 7 ימים", bHours:"10 שעות",
@@ -979,10 +931,6 @@
       backup:"שמירת גיבוי", backupSub:"שומר את ההערות, ההתקדמות והשיעורים השמורים בקובץ.", restore:"שחזור מגיבוי", restoreSub:"למכשיר או מחשב חדש.",
       backupDone:"הגיבוי נשמר בהורדות", restoreConfirm:"להחליף את הנתונים במכשיר הזה בנתוני הגיבוי?", restoreBad:"הקובץ אינו גיבוי של האפליקציה",
       notesCount:"{n} שיעורים עם הערות", libEmpty:"עדיין לא כתבתם הערות. פתחו שיעור והתחילו לכתוב — ההערות נשמרות מעצמן.", exportAll:"הורדת כל ההערות",
-      askEyebrow:"שאלות ותשובות", askTitle:"שאלה לרב", askHelp:"כתבו את השאלה ונפתח את האימייל שלכם, מוכן לשליחה.", askPh:"השאלה שלכם…", askNamePh:"השם שלכם (לא חובה)",
-      askRef:"לציין את השיעור שאני צופה בו", askSend:"שליחה באימייל", askNeed:"כתבו את השאלה קודם", askSubject:"שאלה לשיעור של הרב כהן", askAbout:"בנוגע לשיעור", askFrom:"מאת",
-      askCardTitle:"יש לכם שאלה לרב?", askCardSub:"שלחו אותה — ייתכן שתיענה באחד השיעורים הבאים.", askBtn:"לשאול שאלה",
-      shabbosEyebrow:"השבת הקרובה", candles:"הדלקת נרות", havdalah:"הבדלה", shabbosSrc:"סטטן איילנד, ניו יורק · הזמנים מאתר Hebcal",
       emailTitle:"עדכונים באימייל", emailSub:"קבלו אימייל כששיעור חדש מתפרסם.", emailPh:"כתובת האימייל שלך", emailBtn:"הרשמה",
       emailBad:"הכניסו כתובת אימייל תקינה", emailSubject:"נרשם חדש — עדכוני שיעורים באימייל",
       emailBodyPrefix:"נא להוסיף את האימייל הזה לרשימת התפוצה: ", emailSent:"פותח את אפליקציית האימייל — לחצו שלח!",
@@ -1084,7 +1032,7 @@
     $('lang-he').classList.toggle('active', l === 'he');
     $('lang-en').classList.toggle('active', l !== 'he');
     try { $('today-heb').textContent = hebDate(new Date()); } catch (e) {}
-    updateSettingsUI(); updateNoteBtnUI(); renderPlayerMeta(); renderStudy(); renderList(); renderQuoteStyles(); renderShabbos(); renderSleep(); renderContinue();
+    updateSettingsUI(); updateNoteBtnUI(); renderPlayerMeta(); renderStudy(); renderList(); renderQuoteStyles(); renderSleep(); renderContinue(); renderAudioNote();
     updateNotesDisplay($('notes-input').value);
     if ($('quote-overlay').classList.contains('active')) drawQuote();
     if ($('stats-overlay').classList.contains('active')) openStats();
@@ -1129,11 +1077,12 @@
   }
   function loadIntoPlayer(id, time, autoplay) {
     if (!appState.playerReady) { appState.pendingTime = time; return; }
+    if (aud.on) autoplay = false;   // the audio element is doing the playing
     const opts = { videoId: id, startSeconds: startTimeFor(id, time) };
     try { autoplay ? player.loadVideoById(opts) : player.cueVideoById(opts); } catch (e) {}
   }
-  const curTime = () => (player && player.getCurrentTime && appState.playerReady) ? (player.getCurrentTime() || 0) : (appState.progress[appState.currentId] || 0);
-  const curDur = () => (player && player.getDuration && appState.playerReady && player.getDuration()) || appState.durations[appState.currentId] || 0;
+  const curTime = () => aud.on ? (aEl.currentTime || 0) : (player && player.getCurrentTime && appState.playerReady) ? (player.getCurrentTime() || 0) : (appState.progress[appState.currentId] || 0);
+  const curDur = () => aud.on ? (aEl.duration || appState.durations[appState.currentId] || 0) : (player && player.getDuration && appState.playerReady && player.getDuration()) || appState.durations[appState.currentId] || 0;
 
   function maybeStart() {
     if (appState.currentId || !appState.allData.length) return;
@@ -1152,31 +1101,86 @@
     updateNotesDisplay(appState.notes[id] || "");
     appState.chapters = parseChapters(item.desc);
     appState.tab = appState.chapters.length ? 'topics' : 'notes';
-    showUI(); renderPlayerMeta(); renderStudy(); renderList(); updateAudioUI(); renderContinue(); updateMini();
+    showUI(); renderPlayerMeta(); renderStudy(); renderList(); updateAudioUI(); renderContinue(); updateMini(); renderAudioNote();
+    if (aud.on) { if (audioMap[id]) startAudio(id, startTimeFor(id, time), autoplay); else stopAudio(false); }
     loadIntoPlayer(id, time, autoplay);
     if (scroll) goHome();
   }
 
   function onPlayerStateChange(e) {
+    if (aud.on) { if (e.data === YT.PlayerState.PLAYING) player.pauseVideo(); return; }
     const playing = e.data === YT.PlayerState.PLAYING;
+    if (playing && player.getPlaybackRate && player.getPlaybackRate() !== appState.speed) player.setPlaybackRate(appState.speed);
+    setPlaying(playing);
+    if (e.data === YT.PlayerState.ENDED) onEnded();
+  }
+  function setPlaying(playing) {
     appState.playing = playing;
     clearInterval(tickTimer);
-    if (playing) {
-      lsSet('lastWatched', appState.currentId);
-      if (player.getPlaybackRate && player.getPlaybackRate() !== appState.speed) player.setPlaybackRate(appState.speed);
-      tickTimer = setInterval(tick, 1000);
-    } else { appState.save(); }
-    if (e.data === YT.PlayerState.ENDED) {
-      markCompleted(appState.currentId);
-      if (sleep.mode === 'end') { clearSleep(); showToast(t('sleepDone'), 5000); }
-      else if (appState.autoPlay) { const idx = appState.allData.findIndex(d => d.id === appState.currentId); if (idx > -1 && idx < appState.allData.length - 1) openShiur(appState.allData[idx + 1].id); }
-    }
+    if (playing) { lsSet('lastWatched', appState.currentId); tickTimer = setInterval(tick, 1000); } else appState.save();
+    try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = playing ? 'playing' : 'paused'; } catch (e) {}
     renderPlayState(); updateAudioUI(); updateMini();
   }
+  function onEnded() {
+    markCompleted(appState.currentId);
+    if (sleep.mode === 'end') { clearSleep(); showToast(t('sleepDone'), 5000); }
+    else if (appState.autoPlay) { const idx = appState.allData.findIndex(d => d.id === appState.currentId); if (idx > -1 && idx < appState.allData.length - 1) openShiur(appState.allData[idx + 1].id); }
+  }
+
+  // ---------- Audio-only playback (keeps going with the screen off) ----------
+  // audio.json maps a YouTube video id to an audio file: { "VIDEO_ID": "https://…/shiur.mp3" }
+  let audioMap = {};
+  const aEl = new Audio(); aEl.preload = 'none';
+  const aud = { on: false };
+  fetch('audio.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(m => { if (m && typeof m === 'object') { audioMap = m; renderAudioNote(); } }).catch(() => {});
+  function startAudio(id, at, play) {
+    const item = appState.allData.find(d => d.id === id);
+    aud.on = true; aud.at = at || 0;
+    aEl.src = audioMap[id]; aEl.load();
+    aEl.playbackRate = appState.speed;
+    if (play) aEl.play().catch(() => {});
+    try {
+      if ('mediaSession' in navigator && item) {
+        navigator.mediaSession.metadata = new MediaMetadata({ title: item.title, artist: lang() === 'he' ? 'הרב זיש כהן' : 'Rabbi Zish Kohn', album: t('appName'), artwork: [{ src: 'icon-512.png', sizes: '512x512', type: 'image/png' }] });
+        const h = (a, fn) => { try { navigator.mediaSession.setActionHandler(a, fn); } catch (e) {} };
+        h('play', () => aEl.play()); h('pause', () => aEl.pause());
+        h('seekbackward', () => seek(-30)); h('seekforward', () => seek(30));
+        h('seekto', d => { if (d && d.seekTime != null) setPos(d.seekTime); });
+        h('previoustrack', () => stepShiur(1)); h('nexttrack', () => stepShiur(-1));
+      }
+    } catch (e) {}
+  }
+  function stopAudio(resumeVideo) {
+    if (!aud.on) return;
+    const at = aEl.currentTime || aud.at || 0, was = !aEl.paused;
+    aud.on = false; aEl.pause(); aEl.removeAttribute('src'); aEl.load(); setPlaying(false);
+    if (resumeVideo && player && player.seekTo && appState.playerReady) { player.seekTo(at, true); if (was) player.playVideo(); else player.pauseVideo(); }
+  }
+  aEl.addEventListener('loadedmetadata', () => { if (aud.on && aud.at) { try { aEl.currentTime = aud.at; } catch (e) {} } aEl.playbackRate = appState.speed; updateAudioUI(); });
+  aEl.addEventListener('play', () => { if (aud.on) setPlaying(true); });
+  aEl.addEventListener('pause', () => { if (aud.on) setPlaying(false); });
+  aEl.addEventListener('ended', () => { if (aud.on) { setPlaying(false); onEnded(); } });
+  aEl.addEventListener('timeupdate', () => {   // timers are throttled while the screen is off; this is not
+    if (!aud.on || !appState.currentId) return;
+    appState.progress[appState.currentId] = Math.floor(aEl.currentTime); aud.at = aEl.currentTime;
+    if (aEl.duration && aEl.currentTime > aEl.duration * 0.9) markCompleted(appState.currentId);
+    if (sleep.until && Date.now() >= sleep.until) { clearSleep(); aEl.pause(); }
+  });
+  aEl.addEventListener('error', () => { if (aud.on) stopAudio(true); renderAudioNote(); });
+  function setPos(s) { s = Math.max(0, s); if (aud.on) { try { aEl.currentTime = s; } catch (e) {} aud.at = s; } else if (player && player.seekTo) player.seekTo(s, true); }
+  function pauseAll() { if (aud.on) aEl.pause(); else if (player && player.pauseVideo) player.pauseVideo(); }
+  function renderAudioNote() {
+    const real = aud.on || !!audioMap[appState.currentId];
+    $('dm-note').textContent = currentItem() ? t(real ? 'noteAudio' : 'noteVideo') : '';
+    $('dm-dark').hidden = real;
+  }
+  let darkLast = 0;
+  function darkScreen(on) { $('dark-screen').classList.toggle('active', on); darkLast = 0; }
+  function darkTap() { const n = Date.now(); if (n - darkLast < 600) darkScreen(false); darkLast = n; }
 
   function tick() {
-    const id = appState.currentId; if (!id || !player.getCurrentTime) return;
-    const cur = Math.floor(player.getCurrentTime()), dur = player.getDuration() || 0;
+    const id = appState.currentId; if (!id) return;
+    const cur = Math.floor(curTime()), dur = aud.on ? (aEl.duration || 0) : ((player && player.getDuration && player.getDuration()) || 0);
     appState.progress[id] = cur;
     appState.stats.totalSeconds += 1;
     trackDaily();
@@ -1435,22 +1439,6 @@
     input.value = ""; showToast(t("emailSent"));
     window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(t("emailSubject")) + "&body=" + encodeURIComponent(t("emailBodyPrefix") + email);
   }
-  function openAsk() { $('ask-ref').closest('.check').hidden = !currentItem(); openOverlay('ask-overlay'); setTimeout(() => $('ask-text').focus(), 60); }
-  function questionBody() {
-    const q = $('ask-text').value.trim(), name = $('ask-name').value.trim(), item = currentItem();
-    if (!q) { showToast(t('askNeed')); $('ask-text').focus(); return null; }
-    let body = q;
-    if (item && $('ask-ref').checked) body += '\n\n' + t('askAbout') + ': ' + item.title + ' (' + fmtDate(item.pubDate) + ')\n' + getFullUrl() + '?v=' + item.id;
-    if (name) body += '\n\n' + t('askFrom') + ': ' + name;
-    return body;
-  }
-  function sendQuestion() {
-    const body = questionBody(); if (!body) return;
-    showToast(t('emailSent'));
-    window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(t('askSubject')) + "&body=" + encodeURIComponent(body);
-  }
-  function copyQuestion() { const body = questionBody(); if (body) copyText(body, t('copied')); }
-
   function withOneSignal(fn) { window.OneSignalDeferred = window.OneSignalDeferred || []; OneSignalDeferred.push(async OneSignal => { try { await fn(OneSignal); } catch (e) {} }); }
   function pushIsOn(OneSignal) { return !!(OneSignal.Notifications.permission && OneSignal.User.PushSubscription.optedIn); }
   function refreshNotifUI() { withOneSignal(OneSignal => { const on = pushIsOn(OneSignal); $('notif-btn').classList.toggle('is-on', on); $('notif-btn').setAttribute('aria-pressed', on); $('set-notif').setAttribute('aria-checked', on); }); }
@@ -1477,40 +1465,28 @@
     refreshNotifUI();
   });
 
-  // ---------- Shabbos times ----------
-  let shabbos = readJSON('mc_shabbos', null);
-  const clock = iso => { const m = /T(\d{2}):(\d{2})/.exec(iso || ''); if (!m) return ''; const h = +m[1]; return lang() === 'he' ? h + ':' + m[2] : ((h + 11) % 12 + 1) + ':' + m[2] + (h < 12 ? ' AM' : ' PM'); };
-  function renderShabbos() {
-    const s = shabbos, card = $('shabbos-card');
-    const ok = s && (s.candles || s.parsha) && (!s.end || Date.now() < new Date(s.end).getTime() + 3 * 3600e3);
-    card.hidden = !ok; if (!ok) return;
-    $('shabbos-parsha').textContent = (lang() === 'he' ? s.parshaHe || s.parsha : s.parsha || s.parshaHe) || t('shabbosEyebrow');
-    $('z-candles').hidden = !s.candles; $('z-candles-t').textContent = clock(s.candles);
-    $('z-havdalah').hidden = !s.havdalah; $('z-havdalah-t').textContent = clock(s.havdalah);
-  }
-  async function fetchShabbos() {
-    if (shabbos && shabbos.fetched && Date.now() - shabbos.fetched < 6 * 3600e3 && (!shabbos.end || Date.now() < new Date(shabbos.end).getTime())) return;
-    try {
-      const data = await (await fetch(SHABBOS_URL)).json(), items = data.items || [];
-      const first = c => items.find(i => i.category === c) || {};
-      const hav = first('havdalah'), can = first('candles'), par = first('parashat'), hol = items.find(i => i.category === 'holiday' && i.subcat === 'major') || {};
-      shabbos = { fetched: Date.now(), candles: can.date || '', havdalah: hav.date || '', end: hav.date || '', parsha: par.title || hol.title || '', parshaHe: par.hebrew || hol.hebrew || '' };
-      lsSet('mc_shabbos', JSON.stringify(shabbos)); renderShabbos();
-    } catch (e) {}
-  }
-
   // ---------- Controls ----------
   let wakeLock = null;
-  function toggleDrivingMode() {
-    const on = $("driving-mode").classList.toggle('active'); updateAudioUI(); renderSleep(); updateMini();
-    try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wakeLock = w; }).catch(() => {}); else if (wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
+  function keepAwake(on) {
+    try { if (on && navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wakeLock = w; }).catch(() => {}); else if (!on && wakeLock) { wakeLock.release(); wakeLock = null; } } catch (e) {}
   }
-  function togglePlay() { if (!player || !player.getPlayerState) return; player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo(); }
-  function seek(s) { if (!player || !player.getCurrentTime) return; player.seekTo(Math.max(0, player.getCurrentTime() + s), true); setTimeout(() => { updateAudioUI(); updateMini(); }, 150); }
-  function seekTo(s) { if (player && player.seekTo) { player.seekTo(s, true); if (player.playVideo) player.playVideo(); highlightChapter(s); if (window.innerWidth < 1000) goHome(); } }
+  function toggleDrivingMode() {
+    const on = $("driving-mode").classList.toggle('active'), id = appState.currentId;
+    if (on && id && audioMap[id]) { const at = curTime(), was = appState.playing; if (player && player.pauseVideo) player.pauseVideo(); setPlaying(false); startAudio(id, at, was); }
+    else if (!on) { stopAudio(true); darkScreen(false); }
+    keepAwake(on && !aud.on);   // real audio needs no screen; the YouTube player does
+    renderAudioNote(); updateAudioUI(); renderSleep(); updateMini();
+  }
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && $('driving-mode').classList.contains('active') && !aud.on) keepAwake(true); });
+  function togglePlay() {
+    if (aud.on) { aEl.paused ? aEl.play().catch(() => {}) : aEl.pause(); return; }
+    if (!player || !player.getPlayerState) return; player.getPlayerState() === 1 ? player.pauseVideo() : player.playVideo();
+  }
+  function seek(s) { if (!appState.currentId) return; setPos(curTime() + s); setTimeout(() => { updateAudioUI(); updateMini(); }, 150); }
+  function seekTo(s) { setPos(s); if (aud.on) aEl.play().catch(() => {}); else if (player && player.playVideo) player.playVideo(); highlightChapter(s); if (window.innerWidth < 1000 && !aud.on) goHome(); }
   function seekFromBar(ev) {
-    const dur = curDur(); if (!dur || !player || !player.seekTo) return;
-    const r = $('dm-bar').getBoundingClientRect(); player.seekTo(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * dur, true); setTimeout(updateAudioUI, 150);
+    const dur = curDur(); if (!dur) return;
+    const r = $('dm-bar').getBoundingClientRect(); setPos(Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)) * dur); setTimeout(updateAudioUI, 150);
   }
   function updateAudioUI() {
     if (!$('driving-mode').classList.contains('active')) return;
@@ -1518,7 +1494,7 @@
     $('dm-cur').textContent = fmtTime(cur); $('dm-dur').textContent = dur ? fmtTime(dur) : '–:––';
     $('dm-fill').style.width = (dur ? Math.min(100, cur / dur * 100) : 0) + '%';
   }
-  function setSpeed(s) { appState.speed = s; appState.save(); if (player && player.setPlaybackRate) player.setPlaybackRate(s); renderPlayerMeta(); }
+  function setSpeed(s) { appState.speed = s; appState.save(); aEl.playbackRate = s; if (player && player.setPlaybackRate) player.setPlaybackRate(s); renderPlayerMeta(); }
   function cycleSpeed() { setSpeed(SPEEDS[(SPEEDS.indexOf(appState.speed) + 1) % SPEEDS.length]); }
 
   // Sleep timer (listening mode)
@@ -1531,7 +1507,7 @@
     if (typeof next === 'number') {
       sleep.until = Date.now() + next * 60000;
       sleep.timer = setInterval(() => {
-        if (Date.now() >= sleep.until) { clearSleep(); if (player && player.pauseVideo) player.pauseVideo(); showToast(t('sleepDone'), 5000); } else renderSleep();
+        if (Date.now() >= sleep.until) { clearSleep(); pauseAll(); showToast(t('sleepDone'), 5000); } else renderSleep();
       }, 1000);
       showToast(t('sleepSet', { m: next }));
     } else showToast(t(next === 'end' ? 'sleepSetEnd' : 'sleepCleared'));
@@ -1670,7 +1646,7 @@
   }
 
   // ---------- Backup ----------
-  const BACKUP_SKIP = ['mc_all_data', 'mc_shabbos'];
+  const BACKUP_SKIP = ['mc_all_data'];
   function exportBackup() {
     persist();
     const data = {};
@@ -1856,7 +1832,6 @@
   applyLang(lang());
   maybeStart();
   fetchAllData();
-  fetchShabbos();
   if (!lsGet('mc_welcomed')) setTimeout(() => { if (!document.querySelector('.overlay.active')) openTour(0); }, 900);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./OneSignalSDKWorker.js').catch(() => {});
 </script>
