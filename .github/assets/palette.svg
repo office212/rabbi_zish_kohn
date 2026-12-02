@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 150" width="1280" height="150" role="img" aria-label="Palette: Paper #f4efe4, Ink #13232a, Harbor teal #14677f, Harbor night #082a35, Brass #86590f, Gold leaf">
+  <defs>
+    <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6e6b4"/><stop offset=".34" stop-color="#dcb768"/><stop offset=".62" stop-color="#b88a37"/><stop offset="1" stop-color="#ecd28f"/>
+    </linearGradient>
+    <style>
+      text { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .n { font-size: 19px; font-weight: 600; }
+      .h { font-size: 15px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; opacity: .78; }
+    </style>
+  </defs>
+  <g>
+    <rect x="1" y="1" width="200" height="148" rx="16" fill="#f4efe4" stroke="#dcd4c2"/>
+    <text class="n" x="20" y="108" fill="#13232a">Paper</text><text class="h" x="20" y="131" fill="#13232a">#f4efe4</text>
+  </g>
+  <g transform="translate(216)">
+    <rect y="1" width="200" height="148" rx="16" fill="#13232a" stroke="#3d4f56"/>
+    <text class="n" x="20" y="108" fill="#f6f0e2">Ink</text><text class="h" x="20" y="131" fill="#f6f0e2">#13232a</text>
+  </g>
+  <g transform="translate(432)">
+    <rect y="1" width="200" height="148" rx="16" fill="#14677f"/>
+    <text class="n" x="20" y="108" fill="#fff">Harbor teal</text><text class="h" x="20" y="131" fill="#fff">#14677f</text>
+  </g>
+  <g transform="translate(648)">
+    <rect y="1" width="200" height="148" rx="16" fill="#082a35" stroke="#dcb768" stroke-opacity=".5"/>
+    <text class="n" x="20" y="108" fill="#f6f0e2">Harbor night</text><text class="h" x="20" y="131" fill="#f6f0e2">#082a35</text>
+  </g>
+  <g transform="translate(864)">
+    <rect y="1" width="200" height="148" rx="16" fill="#86590f"/>
+    <text class="n" x="20" y="108" fill="#fff">Brass</text><text class="h" x="20" y="131" fill="#fff">#86590f</text>
+  </g>
+  <g transform="translate(1080)">
+    <rect y="1" width="199" height="148" rx="16" fill="url(#foil)"/>
+    <text class="n" x="20" y="108" fill="#082a35">Gold leaf</text><text class="h" x="20" y="131" fill="#082a35">#dcb768</text>
+  </g>
+</svg>
