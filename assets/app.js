@@ -277,7 +277,11 @@ function renderAudioNote() {
   $('dm-dark').hidden = real;
 }
 let darkLast = 0;
-function darkScreen(on) { $('dark-screen').classList.toggle('active', on); darkLast = 0; }
+function darkScreen(on) {
+  const was = $('dark-screen').classList.contains('active'); if (was === !!on) return;
+  $('dark-screen').classList.toggle('active', !!on); darkLast = 0;
+  if (on) backPush({ id: 'dark-screen' }); else backDrop('dark-screen');
+}
 function darkTap() { const n = Date.now(); if (n - darkLast < 600) darkScreen(false); darkLast = n; }
 
 function tick() {
@@ -599,6 +603,7 @@ function keepAwake(on) {
 }
 function toggleDrivingMode() {
   const on = $("driving-mode").classList.toggle('active'), id = appState.currentId;
+  if (on) backPush({ id: 'driving-mode' }); else backDrop('driving-mode');
   if (on && id && audioMap[id]) { const at = curTime(), was = appState.playing; if (player && player.pauseVideo) player.pauseVideo(); setPlaying(false); startAudio(id, at, was); }
   else if (!on) { stopAudio(true); darkScreen(false); }
   keepAwake(on && !aud.on);   // real audio needs no screen; the YouTube player does
@@ -654,14 +659,14 @@ const focusStack = [];
 const topOverlay = () => { const all = [...document.querySelectorAll('.overlay.active')]; return all[all.length - 1] || null; };
 function openOverlay(id) {
   const o = $(id); if (o.classList.contains('active')) return;
-  focusStack.push(document.activeElement); o.classList.add('active'); updateMini();
+  focusStack.push(document.activeElement); o.classList.add('active'); updateMini(); backPush({ id });
   $('install-banner').style.display = 'none';
   const target = o.querySelector('[data-autofocus]') || o.querySelector('.modal-close') || o.querySelector(FOCUSABLE);
   setTimeout(() => { try { (target || o).focus({ preventScroll: true }); } catch (e) {} }, 40);
 }
 function closeOverlay(id) {
   const o = $(id); if (!o.classList.contains('active')) return;
-  o.classList.remove('active'); updateMini();
+  o.classList.remove('active'); updateMini(); backDrop(id);
   if (id === 'tour-overlay') lsSet('mc_welcomed', '1');
   const f = focusStack.pop(); try { if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true }); } catch (e) {}
 }
@@ -713,8 +718,64 @@ function toggleManualComplete() {
   } else markCompleted(id);
 }
 function openMore() { updateSettingsUI(); refreshNotifUI(); openOverlay('more-overlay'); }
-function goHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-function goList() { $('list-section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function goHome() { backScroll(0); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+function goList() { backScroll($('list-section').getBoundingClientRect().top + scrollY); $('list-section').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+
+// ---------- The phone's back button ----------
+// Every window that opens and every jump between parts of the page adds one step to the browser history,
+// so Back closes or returns one step at a time instead of leaving the app. On the home screen with nothing
+// open, the first Back asks for a second press before the app closes.
+var backStack = [], backSkip = 0, backQueued = 0, backBusy = false, backBottom = false, backExitTimer = 0;
+const BACK_SID = Math.random().toString(36).slice(2);
+function backState(kind) { try { history.pushState({ mc: kind, sid: BACK_SID }, ''); } catch (e) {} }
+function backPush(entry) {
+  if (backBusy) return;
+  if (backBottom) { backBottom = false; clearTimeout(backExitTimer); backState('base'); }
+  backStack.push(entry);
+  if (backSkip) backQueued++; else backState('step');   // wait until a pending history.back() has landed
+}
+// something was closed on screen (X, Esc, swipe): take its step out of the history as well
+function backDrop(id) {
+  if (backBusy) return;
+  for (let i = backStack.length - 1; i >= 0; i--) {
+    if (backStack[i].id !== id) continue;
+    if (i === backStack.length - 1) { backStack.pop(); backSkip++; history.back(); }
+    else backStack[i].dead = true;
+    return;
+  }
+}
+// remember where the page was before a jump, so Back returns there
+function backScroll(target) { if (Math.abs(scrollY - target) > 150) backPush({ y: scrollY }); }
+function backUndo(e) {
+  backBusy = true;
+  try {
+    if (e.y != null) window.scrollTo({ top: e.y, behavior: reduceMotion() ? 'auto' : 'smooth' });
+    else if (e.id === 'dark-screen') darkScreen(false);
+    else if (e.id === 'driving-mode') { if ($('driving-mode').classList.contains('active')) toggleDrivingMode(); }
+    else { const o = $(e.id); if (o && o.classList.contains('active')) closeAny(o); }
+  } finally { backBusy = false; }
+}
+addEventListener('popstate', ev => {
+  if (backSkip) { if (--backSkip === 0) while (backQueued) { backQueued--; backState('step'); } return; }
+  const st = ev.state || {};
+  if (st.sid && st.sid !== BACK_SID) { history.back(); return; }      // steps left over from before a reload
+  if (backStack.length) {
+    const e = backStack.pop();
+    if (e.dead) history.back(); else backUndo(e);
+    return;
+  }
+  if (st.mc === 'base') return;
+  // below the app's first step: Back is about to close the app
+  const o = topOverlay();
+  if ($('dark-screen').classList.contains('active')) { backBusy = true; darkScreen(false); backBusy = false; backState('base'); }
+  else if (o) { backBusy = true; if (o.id === 'driving-mode') toggleDrivingMode(); else closeAny(o); backBusy = false; backState('base'); }
+  else if (scrollY > 300) { window.scrollTo({ top: 0, behavior: reduceMotion() ? 'auto' : 'smooth' }); backState('base'); }
+  else {
+    backBottom = true; showToast(t('backExit'), 2500);
+    clearTimeout(backExitTimer); backExitTimer = setTimeout(() => { if (backBottom) { backBottom = false; backState('base'); } }, 2500);
+  }
+});
+backState('base');
 
 // ---------- My learning ----------
 function openStats() {

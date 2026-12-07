@@ -143,6 +143,7 @@
 - **English and Hebrew**, with full right-to-left layout and Hebrew dates
 - **Light, dark or automatic**, and three text sizes
 - **Installs to the home screen**, with shortcuts to *Continue*, *Listen*, *My notes* and *All shiurim*
+- **The phone's Back button goes back** — it closes the open window or returns to where you were in the list; on the home screen it asks for a second press before leaving
 - **Works offline** — it says so, and tells you when a new version is ready
 - **Undo** for unsaving or unmarking a shiur
 - **Backup and restore** — move notes and progress to a new phone
