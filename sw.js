@@ -1,6 +1,6 @@
-/* Mekor Chaim Shiurim — service worker v4.1.0
+/* Mekor Chaim Shiurim — service worker v4.1.1
    Loaded on its own or via OneSignalSDKWorker.js (importScripts), so keep it self-contained. */
-const VERSION = '4.1.0';
+const VERSION = '4.1.1';
 const SHELL = 'mc-shell-' + VERSION;
 const THUMBS = 'mc-thumbs-v1';
 const THUMB_LIMIT = 160;
@@ -17,6 +17,9 @@ self.addEventListener('install', e => {
   // one missing file must not cost the whole offline copy, so each is cached on its own
   e.waitUntil(caches.open(SHELL).then(c => Promise.allSettled(PRECACHE.map(u => c.add(new Request(u, { cache: 'reload' }))))));
 });
+
+// the page asks which version this worker serves, so it offers a refresh only for real updates
+self.addEventListener('message', e => { if (e.data === 'mc-version' && e.ports && e.ports[0]) e.ports[0].postMessage(VERSION); });
 
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
