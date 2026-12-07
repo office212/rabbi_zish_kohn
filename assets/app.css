@@ -603,7 +603,9 @@ body.dark-mode .h0 { background: #13262b; } body.dark-mode .h1 { background: #16
 kbd { font: 600 0.78rem var(--sans); min-width: 26px; text-align: center; padding: 3px 7px; border-radius: 7px; background: var(--surface); border: 1px solid var(--rule); box-shadow: 0 2px 0 var(--rule); color: var(--ink); direction: ltr; }
 
 /* ---- toast with an action ---- */
-.toast { display: flex; align-items: center; gap: 14px; }
+.toast { display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(460px, calc(100% - 32px)); line-height: 1.35; }
+.toast.has-act { text-align: start; border-radius: 22px; padding-block: 9px; }
+#toast-msg { min-width: 0; }
 .toast.has-act { pointer-events: auto; padding-inline-end: 8px; }
 #toast-act { background: var(--foil); color: #0a2a34; border: none; font-weight: 700; font-size: 0.84rem; padding: 6px 14px; border-radius: 999px; flex: none; }
 

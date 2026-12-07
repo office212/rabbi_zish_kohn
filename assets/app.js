@@ -1488,10 +1488,25 @@ fetchAllData();
 })();
 if (!lsGet('mc_welcomed') && !new URLSearchParams(location.search).get('action')) setTimeout(() => { if (!document.querySelector('.overlay.active')) openTour(0); }, 900);
 if ('serviceWorker' in navigator) {
-  const hadController = !!navigator.serviceWorker.controller; let reloading = false;
-  navigator.serviceWorker.register('./OneSignalSDKWorker.js').then(reg => { setInterval(() => reg.update().catch(() => {}), 3600e3); }).catch(() => {});
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloading) return;
+  // the version this page was loaded with (from the ?v= on its own script tag)
+  const APP_V = (() => { try { return new URL(document.currentScript.src).searchParams.get('v') || ''; } catch (e) { return ''; } })();
+  const sw = navigator.serviceWorker, hadController = !!sw.controller; let reloading = false, offered = false;
+  // OneSignal registers the same worker with its own query string. Registering it again here would make the two
+  // replace each other on every visit, so reuse whatever registration already exists.
+  sw.getRegistration().then(r => r || sw.register('./OneSignalSDKWorker.js'))
+    .then(reg => { if (reg) setInterval(() => reg.update().catch(() => {}), 3600e3); }).catch(() => {});
+  // A new controller does not always mean new code: ask the worker which version it serves.
+  const workerVersion = () => new Promise(res => {
+    const c = sw.controller; if (!c) return res('');
+    const ch = new MessageChannel(), tm = setTimeout(() => res(''), 3000);
+    ch.port1.onmessage = e => { clearTimeout(tm); res(String(e.data || '')); };
+    try { c.postMessage('mc-version', [ch.port2]); } catch (e) { clearTimeout(tm); res(''); }
+  });
+  sw.addEventListener('controllerchange', async () => {
+    if (!hadController || reloading || offered || !APP_V) return;
+    const v = await workerVersion();
+    if (!v || v === APP_V || offered) return;
+    offered = true;
     showToast(t('updated'), 20000, { label: t('refresh'), fn: () => { reloading = true; persist(); location.reload(); } });
   });
 }
