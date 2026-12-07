@@ -4,29 +4,25 @@
   "description": "Weekly shiurim by Rabbi Zish Kohn - Mekor Chaim Staten Island",
   "id": "./",
   "start_url": ".",
+  "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f4efe4",
   "theme_color": "#082a35",
   "orientation": "portrait",
+  "lang": "en",
+  "dir": "auto",
+  "categories": ["education", "lifestyle", "books"],
   "gcm_sender_id": "482941778795",
   "icons": [
-    {
-      "src": "icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
-    }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Continue where I left off", "short_name": "Continue", "url": "./?action=resume", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Listen (audio mode)", "short_name": "Listen", "url": "./?action=listen", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "My notes", "short_name": "Notes", "url": "./?action=notes", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "All shiurim", "short_name": "All shiurim", "url": "./#list-section", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
   ]
 }
