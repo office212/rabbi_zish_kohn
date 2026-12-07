@@ -1,6 +1,6 @@
-/* Mekor Chaim Shiurim — service worker v4.0.0
+/* Mekor Chaim Shiurim — service worker v4.1.0
    Loaded on its own or via OneSignalSDKWorker.js (importScripts), so keep it self-contained. */
-const VERSION = '4.0.0';
+const VERSION = '4.1.0';
 const SHELL = 'mc-shell-' + VERSION;
 const THUMBS = 'mc-thumbs-v1';
 const THUMB_LIMIT = 160;

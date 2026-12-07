@@ -13,7 +13,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.0-dcb768?style=flat-square&labelColor=082a35" alt="Version 4.0">
+  <img src="https://img.shields.io/badge/version-4.1-dcb768?style=flat-square&labelColor=082a35" alt="Version 4.1">
+  <img src="https://img.shields.io/badge/accessibility-WCAG_2.1_AA-14677f?style=flat-square&labelColor=082a35" alt="WCAG 2.1 AA, zero axe violations">
   <img src="https://img.shields.io/badge/PWA-installable-14677f?style=flat-square&labelColor=082a35" alt="Installable PWA">
   <img src="https://img.shields.io/badge/offline-ready-14677f?style=flat-square&labelColor=082a35" alt="Offline ready">
   <img src="https://img.shields.io/badge/English-%D7%A2%D7%91%D7%A8%D7%99%D7%AA-14677f?style=flat-square&labelColor=082a35" alt="English and Hebrew">
@@ -23,7 +24,7 @@
 
 <p align="center">
   <a href="#features">Features</a> ·
-  <a href="#whats-new-in-40">What's new</a> ·
+  <a href="#whats-new-in-41">What's new</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#publishing-a-shiur">Publishing a shiur</a> ·
   <a href="#announcements-and-dedications">Announcements</a> ·
@@ -65,6 +66,32 @@
 
 <img src=".github/assets/divider.svg" alt="" width="100%">
 
+## What's new in 4.1
+
+**Find anything in a keystroke.** Press <kbd>Ctrl</kbd> <kbd>K</kbd> (<kbd>⌘</kbd> <kbd>K</kbd> on a Mac), or tap the search button on a phone. One box finds shiurim, every *topic inside* every shiur — choose one and it opens at that exact minute — your notes, topic shelves and app actions. It works in Hebrew and English, and you never need the mouse.
+
+<p align="center">
+  <img src=".github/assets/screen-palette.jpg" alt="The command palette: typing 'borrow' finds the topic 'Borrowing a sefer from shul' inside five shiurim, each with its minute, then the matching shiur and the Business and money shelf" width="100%">
+</p>
+
+<p align="center">
+  <img src=".github/assets/screen-topics.jpg" alt="Topic shelves above the list: Business and money, Kashrus, Tefillah, each with a count" width="24%">
+  &nbsp;
+  <img src=".github/assets/screen-year.jpg" alt="My year in learning, the rhythm slide: the longest streak in gold and the day of the week you learn most" width="24%">
+  &nbsp;
+  <img src=".github/assets/screen-yearcard.jpg" alt="The shareable year card: 2026, hours, days of learning, longest streak and shiurim completed" width="24%">
+</p>
+
+<p align="center">
+  <sub>Topic shelves &nbsp;·&nbsp; My year in learning &nbsp;·&nbsp; The card you share</sub>
+</p>
+
+- **Jump to the minute from search** — when a search matches a topic inside a shiur, the result shows the time; tap it and the shiur opens right there.
+- **Topic shelves** — Shabbos, Yom Tov, Kashrus, Brachos, Tefillah, Business & money, Family, Middos, Home. Recognised from titles and topics in both languages; nothing to tag by hand.
+- **My year in learning** — a short story of your year: hours, days, your longest streak, the weekday you learn most, your top topic. It ends with a card you can share to WhatsApp or save. It is offered on the home screen from December to mid-January, and from *My learning* all year.
+- **Sheets that follow your finger** — on a phone, pull any panel down by its handle to close it.
+- **Measured, not guessed** — zero accessibility violations across every screen, in both languages and both themes (see [Quality](#quality)).
+
 ## Features
 
 <table>
@@ -88,10 +115,13 @@
 
 - **Topics** — timestamps in a shiur's description become tappable chapters
 - **Notes** that save by themselves, with one-tap time marks
+- **Search everything** with <kbd>Ctrl</kbd> <kbd>K</kbd> — shiurim, topics inside shiurim (opens at the minute), notes, shelves and actions
+- **Topic shelves** that sort the shiurim by subject, automatically
 - **Search** across titles, topics, Hebrew dates and your own notes — forgiving of niqqud and punctuation, with the matching words highlighted and the matching topic shown
 - **Filters** — unwatched, saved, with notes — plus **Surprise me**
 - **My week** — a greeting, a gold ring toward your weekly goal, streak and completed count
 - **My learning** — streak and best streak, hours, a seven-day chart, a six-month calendar and milestones with a small celebration
+- **My year in learning** — a story of your year, ending in a card to share
 
 </td>
 </tr>
@@ -134,14 +164,15 @@ Press <kbd>?</kbd> in the app for this list. The keys work on a Hebrew keyboard 
 | <kbd>N</kbd> / <kbd>P</kbd> | Next (newer) / previous (older) shiur |
 | <kbd>S</kbd> | Save or unsave this shiur |
 | <kbd>T</kbd> | Add the current time to your notes |
-| <kbd>/</kbd> | Search |
+| <kbd>Ctrl</kbd> <kbd>K</kbd> / <kbd>⌘</kbd> <kbd>K</kbd> | Search everything |
+| <kbd>/</kbd> | Search the list |
 | <kbd>A</kbd> | Listening mode |
 | <kbd>?</kbd> | Show the shortcuts |
 | <kbd>Esc</kbd> | Close the open panel |
 
 The timeline is a slider too: focus it and use the arrow keys, <kbd>Home</kbd> and <kbd>End</kbd>.
 
-## What's new in 4.0
+## What was new in 4.0
 
 | | |
 | :-- | :-- |
@@ -246,6 +277,20 @@ Then open <http://localhost:8000>. Deployment is GitHub Pages serving the reposi
 
 > [!TIP]
 > When you change `assets/*`, raise the version in three places so every phone picks it up: the `?v=` on the three asset links in `index.html`, and `VERSION` in `sw.js`. Open phones then show *A new version of the app is ready* with a **Refresh** button.
+
+## Quality
+
+Measured on the local build with [axe-core](https://github.com/dequelabs/axe-core) and [Lighthouse](https://developer.chrome.com/docs/lighthouse).
+
+| Check | Result |
+| :-- | :-- |
+| Accessibility (axe, WCAG 2.1 AA + best practice) | **0 violations** — 9 screens × English and Hebrew × light and dark |
+| Lighthouse accessibility | **100** on phone and desktop |
+| Lighthouse performance | **98** desktop · **87** phone (slow 4G, 4× slower CPU) |
+| Layout shift | **0.015** |
+| Text legible on a phone | **97%** |
+
+What that took: every dialog is named, focus stays inside it and returns afterwards; muted text meets 4.5 : 1 contrast; the video frame has a title; the hidden mini-player is inert; the timeline is a real slider; the fonts no longer block the first paint. Lighthouse's SEO score is lower on purpose — `robots.txt` keeps the site out of search engines.
 
 ## Design
 

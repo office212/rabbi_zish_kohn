@@ -40,9 +40,13 @@
   <link rel="icon" href="icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://www.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link rel="preconnect" href="https://www.youtube.com">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Heebo:wght@400;500;600;700&family=Frank+Ruhl+Libre:wght@400;500;700;900&display=swap"></noscript>
 
-  <link rel="stylesheet" href="assets/app.css?v=4.0.0">
+  <link rel="stylesheet" href="assets/app.css?v=4.1.0">
 </head>
 <body>
 <script>(function(){try{var s=localStorage.getItem('theme');if(s==='dark'||(!s&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches))document.body.classList.add('dark-mode');var f=localStorage.getItem('mc_fs');if(f==='1'||f==='2')document.documentElement.classList.add('fs-'+f);}catch(e){}})();</script>
@@ -105,7 +109,7 @@
 </div>
 
 <!-- Audio mode -->
-<div id="driving-mode" class="overlay">
+<div id="driving-mode" class="overlay" role="dialog" aria-modal="true" aria-labelledby="dm-title">
   <div class="eyebrow num" id="dm-eyebrow"></div>
   <div id="dm-title" dir="auto" data-i18n="noShiur">No Shiur Playing</div>
   <div id="dm-chapter" dir="auto" hidden></div>
@@ -131,10 +135,11 @@
 
 <!-- My learning -->
 <div id="stats-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('stats-overlay')">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-h1">
     <button onclick="closeOverlay('stats-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="eyebrow" data-i18n="appName">Mekor Chaim SI</div>
-    <h3 data-i18n="myStats">My learning</h3>
+    <h3 id="dlg-h1" data-i18n="myStats">My learning</h3>
+    <button class="year-btn" onclick="closeOverlay('stats-overlay'); openYear()"><svg class="ic"><use href="#i-sparkle"/></svg><span id="year-btn-t">My year in learning</span><svg class="ic chev"><use href="#i-chev"/></svg></button>
     <div class="stat-grid">
       <div class="stat"><span id="stat-streak" class="stat-num">0</span><span class="stat-label" data-i18n="streak">Day streak</span><span class="stat-sub num" id="stat-best"></span></div>
       <div class="stat"><span id="stat-hours" class="stat-num">0</span><span class="stat-label" data-i18n="hours">Hours learned</span></div>
@@ -167,10 +172,10 @@
 
 <!-- Settings -->
 <div id="more-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('more-overlay')">
-  <div class="modal" role="dialog" aria-modal="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dlg-h2">
     <button onclick="closeOverlay('more-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="eyebrow" data-i18n="appName">Mekor Chaim SI</div>
-    <h3 data-i18n="settings">Settings</h3>
+    <h3 id="dlg-h2" data-i18n="settings">Settings</h3>
     <div class="set-group">
       <div class="set-row"><div class="lbl"><svg class="ic"><use href="#i-globe"/></svg><div><b data-i18n="setLang">Language</b></div></div>
         <div class="seg" id="set-lang"><button data-v="he" onclick="setLang('he')" lang="he">עברית</button><button data-v="en" onclick="setLang('en')" lang="en">English</button></div></div>
@@ -199,10 +204,10 @@
 
 <!-- Notes library -->
 <div id="lib-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('lib-overlay')">
-  <div class="modal wide" role="dialog" aria-modal="true">
+  <div class="modal wide" role="dialog" aria-modal="true" aria-labelledby="dlg-h3">
     <button onclick="closeOverlay('lib-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="eyebrow" id="lib-count"></div>
-    <h3 data-i18n="myNotes">My notes</h3>
+    <h3 id="dlg-h3" data-i18n="myNotes">My notes</h3>
     <div class="search-wrapper lib-search" id="lib-search-wrap"><span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span><input id="lib-search" type="search" data-i18n-ph="libSearchPh" placeholder="Search your notes…" oninput="renderNotesLib()"></div>
     <div class="lib-list" id="lib-list"></div>
     <div class="modal-actions" id="lib-actions"><button class="btn" onclick="exportAllNotes()"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="exportAll">Download all notes</span></button><button class="btn" onclick="printAllNotes()"><svg class="ic"><use href="#i-printer"/></svg><span data-i18n="printAll">Print all notes</span></button></div>
@@ -221,7 +226,7 @@
 
 <!-- Welcome tour -->
 <div id="tour-overlay" class="overlay">
-  <div class="modal tour" role="dialog" aria-modal="true">
+  <div class="modal tour" role="dialog" aria-modal="true" aria-labelledby="tour-title">
     <button onclick="closeTour()" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="tour-ic" id="tour-ic"></div>
     <h3 id="tour-title"></h3>
@@ -236,11 +241,11 @@
 
 <!-- Quote card -->
 <div id="quote-overlay" class="overlay" onclick="if(event.target===this) closeOverlay('quote-overlay')">
-  <div class="modal studio" role="dialog" aria-modal="true">
+  <div class="modal studio" role="dialog" aria-modal="true" aria-labelledby="dlg-h4">
     <button onclick="closeOverlay('quote-overlay')" class="modal-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
     <div class="studio-stage"><canvas id="quote-canvas" width="1080" height="1080"></canvas></div>
     <div class="studio-panel">
-      <h3 data-i18n="shareQuote">Quote card</h3>
+      <h3 id="dlg-h4" data-i18n="shareQuote">Quote card</h3>
       <div>
         <div class="field-label"><span data-i18n="quoteLabel">Quote</span><span class="num" id="quote-count">0 / 280</span></div>
         <textarea id="quote-text" dir="auto" maxlength="280" data-i18n-ph="quotePh" placeholder="Type or paste a line from the shiur…" oninput="drawQuote()"></textarea>
@@ -291,18 +296,19 @@
         <button onclick="promptNotifications()" class="nav-btn only-d" id="notif-btn" data-i18n-label="notifBtn"><svg class="ic"><use href="#i-bell"/></svg><span data-i18n="notifBtn">Alerts</span></button>
         <button onclick="openMore()" class="nav-btn" data-i18n-label="settings"><svg class="ic"><use href="#i-gear"/></svg><span data-i18n="tabMore">Settings</span></button>
       </nav>
+      <button class="mast-cmd" onclick="openCmd()" data-i18n-label="cmdLabel" aria-label="Search everything"><svg class="ic"><use href="#i-search"/></svg><span class="only-d" data-i18n="cmdBtn">Search</span><kbd class="only-d" id="cmd-kbd">Ctrl K</kbd></button>
       <div class="lang-switcher"><button onclick="setLang('he')" id="lang-he" class="lang-opt" lang="he" aria-label="עברית"><span class="l-full">עברית</span><span class="l-short">עב</span></button><button onclick="setLang('en')" id="lang-en" class="lang-opt" lang="en" aria-label="English"><span class="l-full">English</span><span class="l-short">EN</span></button></div>
     </div>
   </header>
 
-  <section class="wrap hero" id="player-card">
+  <section class="wrap hero" id="player-card" aria-labelledby="player-title">
     <div class="hero-video">
       <div class="frame">
         <div id="skeleton" class="skeleton"></div>
         <div id="player-content" style="display:none">
           <div class="video-container" id="video-box"><div id="player-placeholder"></div>
             <button class="poster" id="poster" onclick="posterPlay()" hidden>
-              <img id="poster-img" alt="" onload="posterCheck(this)" onerror="posterErr(this)">
+              <img id="poster-img" alt="" fetchpriority="high" decoding="async" onload="posterCheck(this)" onerror="posterErr(this)">
               <span class="poster-play"><svg class="ic solid"><use href="#i-play"/></svg></span>
               <span class="poster-chip num" id="poster-chip" dir="auto"></span>
             </button>
@@ -395,6 +401,7 @@
           <span class="chip"><svg class="ic"><use href="#i-flame"/></svg><b id="mw-streak" class="num">0</b> <span data-i18n="streakShort">day streak</span></span>
           <span class="chip"><svg class="ic"><use href="#i-check-circle"/></svg><b id="mw-done" class="num">0</b> <span data-i18n="completedShort">completed</span></span>
         </div>
+        <button class="year-cta" id="year-cta" onclick="openYear()" hidden><svg class="ic"><use href="#i-sparkle"/></svg><span></span><svg class="ic chev"><use href="#i-chev"/></svg></button>
       </div>
       <button class="btn myweek-btn" onclick="openStats()"><svg class="ic"><use href="#i-stats"/></svg><span data-i18n="stats">My learning</span></button>
     </section>
@@ -457,6 +464,7 @@
       </div>
     </div>
     <div class="search-wrapper"><span class="search-icon"><svg class="ic"><use href="#i-search"/></svg></span><input id="search-input" type="search" enterkeyhint="search" data-i18n-ph="searchPh" placeholder="Search topics..." oninput="onSearch()"><button class="search-clear" id="search-clear" onclick="clearSearch()" data-i18n-label="clearSearch" hidden><svg class="ic"><use href="#i-x"/></svg></button><kbd class="search-kbd only-d">/</kbd></div>
+    <div class="topic-chips" id="topic-chips" role="group" data-i18n-label="colLabel" aria-label="Browse by topic" hidden></div>
     <div class="filters"><div class="seg" id="list-filters">
       <button data-filter="all" onclick="setFilter('all')"><span data-i18n="filterAll">All</span></button>
       <button data-filter="todo" onclick="setFilter('todo')"><span data-i18n="filterTodo">Unwatched</span></button>
@@ -480,11 +488,34 @@
   <button class="mini-body" onclick="goHome()"><span class="mini-title" id="mini-title" dir="auto"></span><span class="mini-sub" id="mini-sub"></span></button>
   <button class="mini-play" id="mini-play" onclick="togglePlay()" data-i18n-label="playPause"></button>
 </div>
+<div id="cmdk-overlay" class="overlay cmdk" onclick="if(event.target===this) closeOverlay('cmdk-overlay')">
+  <div class="modal cmd-modal" role="dialog" aria-modal="true" data-i18n-label="cmdLabel" aria-label="Search everything">
+    <div class="cmd-bar">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="cmd-input" data-autofocus type="text" role="combobox" aria-expanded="true" aria-controls="cmd-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" enterkeyhint="go" data-i18n-ph="cmdPh" data-i18n-label="cmdLabel" aria-label="Search everything" placeholder="Search shiurim, topics, notes, actions…">
+      <kbd class="only-d">Esc</kbd>
+      <button class="cmd-x only-m" onclick="closeOverlay('cmdk-overlay')" data-i18n-label="close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="cmd-list" class="cmd-list" role="listbox" data-i18n-label="cmdLabel" aria-label="Search everything"></div>
+    <div class="cmd-foot only-d"><span><kbd>↑</kbd><kbd>↓</kbd> <span data-i18n="cmdMove">to move</span></span><span><kbd>↵</kbd> <span data-i18n="cmdOpen">to open</span></span><span><kbd>Esc</kbd> <span data-i18n="cmdClose">to close</span></span></div>
+  </div>
+</div>
+
+<div id="year-overlay" class="overlay year" role="dialog" aria-modal="true" aria-label="My year in learning">
+  <div class="year-in">
+    <div class="year-bars" id="year-bars" aria-hidden="true"></div>
+    <button class="year-x" onclick="closeYear()" data-i18n-label="close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="year-slides" id="year-slides"></div>
+    <div class="year-nav"><button class="year-arrow" onclick="event.stopPropagation(); yearGo(yr.i - 1)" data-i18n-label="yearPrev" aria-label="Back"><svg class="ic"><use href="#i-chev-back"/></svg></button><button class="year-arrow" onclick="event.stopPropagation(); yearGo(yr.i + 1)" data-i18n-label="yearNext" aria-label="Next"><svg class="ic"><use href="#i-chev"/></svg></button></div>
+    <div class="sr-only" id="year-live" aria-live="polite"></div>
+  </div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-act" hidden></button></div>
 <div id="print-area" aria-hidden="true"></div>
 
-<script src="assets/i18n.js?v=4.0.0"></script>
-<script src="assets/app.js?v=4.0.0"></script>
+<script src="assets/i18n.js?v=4.1.0"></script>
+<script src="assets/app.js?v=4.1.0"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
 </body>
 </html>

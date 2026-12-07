@@ -63,7 +63,7 @@ function eyebrowFor(item, short) { const h = hebDate(item.pubDate), he = lang() 
 // ---------- State ----------
 const appState = {
   allData: readJSON('mc_all_data', []),
-  currentId: null, playerReady: false, playing: false, isNoteEditMode: true, filter: 'all', pendingTime: null, tab: 'notes', chapters: [],
+  currentId: null, playerReady: false, playing: false, isNoteEditMode: true, filter: 'all', topic: '', pendingTime: null, tab: 'notes', chapters: [],
   sortOld: lsGet('mc_sort') === 'old', cueAt: 0, pendingPlay: false, loadFailed: false,
   goal: lsGet('mc_goal') == null ? 60 : (parseInt(lsGet('mc_goal')) || 0),
   autoPlay: lsGet('mc_autoplay') === 'true',
@@ -146,6 +146,7 @@ function onYouTubeIframeAPIReady() {
 }
 function onPlayerReady() {
   appState.playerReady = true;
+  nameFrame();
   if (appState.currentId) { loadIntoPlayer(appState.currentId, appState.pendingTime, appState.pendingPlay); appState.pendingPlay = false; } else maybeStart();
 }
 function startTimeFor(id, time) {
@@ -415,6 +416,7 @@ function renderPlayState() {
   $('mini-play').innerHTML = ic(playing ? 'pause' : 'play', 'solid');
 }
 function renderPlayerMeta() {
+  nameFrame();
   const item = currentItem();
   renderPlayState();
   if (!item) { $('dm-title').textContent = t('noShiur'); $('dm-eyebrow').textContent = ''; return; }
@@ -449,12 +451,14 @@ function renderList() {
     if (appState.filter === 'saved' && !appState.favorites.has(item.id)) return false;
     if (appState.filter === 'todo' && appState.completed.has(item.id)) return false;
     if (appState.filter === 'notes' && !appState.notes[item.id]) return false;
+    if (appState.topic && !collectionsOf(item).includes(appState.topic)) return false;
     if (!q) return true;
     const hay = norm(item.title + ' ' + fmtDate(item.pubDate) + ' ' + (item.dateNice || '') + ' ' + hebDate(item.pubDate) + ' ' + hebDate(item.pubDate, 'he') + ' ' + shiurNo(item.id) + ' ' + (item.desc || '') + ' ' + (appState.notes[item.id] || ''));
     return terms.every(x => hay.includes(x));
   });
   if (appState.sortOld) rows = rows.reverse();
   $("list-count").textContent = appState.allData.length ? rows.length : '';
+  renderTopicChips();
   list.innerHTML = ""; list.classList.toggle('loading', !appState.allData.length && !appState.loadFailed);
   if (!appState.allData.length && !appState.loadFailed) {   // first visit: placeholders while the playlist loads
     list.innerHTML = Array.from({ length: 6 }, () => '<li class="item sk" aria-hidden="true"><div class="item-thumb"></div><div class="item-body"><i></i><i></i><i class="w"></i></div></li>').join('');
@@ -480,7 +484,7 @@ function renderList() {
       `<div class="item-meta num">${isActive ? '<span class="now-playing"><span class="eq"><i></i><i></i><i></i></span>' + esc(t("nowPlaying")) + '</span>' : ''}${isNewItem(item, idx) ? '<span class="new-badge">' + esc(t("newBadge")) + '</span>' : ''}<span>${esc(fmtDate(item.pubDate))}${dl ? ' · ' + esc(dl) : ''}</span>${appState.notes[item.id] ? '<span title="' + esc(t('hasNotes')) + '">' + ic('pencil') + '</span>' : ''}</div></div>` +
       `<button class="fav-btn ${isFav ? 'active' : ''}" aria-label="${esc(t("save"))}" aria-pressed="${isFav}">${ic("heart")}</button>`;
     li.querySelector('.fav-btn').onclick = ev => { ev.stopPropagation(); toggleFav(item.id); };
-    li.onclick = () => openShiur(item.id, { scroll: true });
+    li.onclick = ev => { const j = ev.target.closest('.hit-jump'); openShiur(item.id, { scroll: true, time: j ? +j.dataset.t : null }); };
     li.onkeydown = ev => { if (ev.key === 'Enter' && ev.target === li) openShiur(item.id, { scroll: true }); };
     frag.appendChild(li);
   });
@@ -489,6 +493,8 @@ function renderList() {
 function hitLine(item, terms) {   // why a shiur matched, when it isn't in the title
   const tt = norm(item.title); if (terms.every(x => tt.includes(x))) return '';
   const note = appState.notes[item.id], inN = note && terms.some(x => norm(note).includes(x));
+  const ch = !inN && parseChapters(item.desc).find(c => terms.every(x => norm(c.label).includes(x)));
+  if (ch) return `<button class="item-hit hit-jump" data-t="${ch.t}" dir="auto"><b class="num">${ic('clock')}${fmtTime(ch.t)}</b> ${hl(ch.label, terms)}</button>`;
   const src = inN ? note : item.desc, sn = src ? snippet(src, terms) : '';
   return sn ? `<div class="item-hit" dir="auto"><b>${esc(t(inN ? 'inNotes' : 'inDesc'))}</b> ${sn}</div>` : '';
 }
@@ -650,7 +656,7 @@ function openOverlay(id) {
   const o = $(id); if (o.classList.contains('active')) return;
   focusStack.push(document.activeElement); o.classList.add('active'); updateMini();
   $('install-banner').style.display = 'none';
-  const target = o.querySelector('.modal-close') || o.querySelector(FOCUSABLE);
+  const target = o.querySelector('[data-autofocus]') || o.querySelector('.modal-close') || o.querySelector(FOCUSABLE);
   setTimeout(() => { try { (target || o).focus({ preventScroll: true }); } catch (e) {} }, 40);
 }
 function closeOverlay(id) {
@@ -659,13 +665,13 @@ function closeOverlay(id) {
   if (id === 'tour-overlay') lsSet('mc_welcomed', '1');
   const f = focusStack.pop(); try { if (f && f.focus && document.contains(f)) f.focus({ preventScroll: true }); } catch (e) {}
 }
-const KEYS = [['Space · K', 'kPlay'], ['J · ←', 'kBack'], ['L · →', 'kFwd'], ['N', 'kNext'], ['P', 'kPrev'], ['S', 'kSave'], ['T', 'kMark'], ['/', 'kSearch'], ['A', 'kListen'], ['?', 'kHelp'], ['Esc', 'kClose']];
+const KEYS = [['Space · K', 'kPlay'], ['J · ←', 'kBack'], ['L · →', 'kFwd'], ['N', 'kNext'], ['P', 'kPrev'], ['S', 'kSave'], ['T', 'kMark'], ['/', 'kSearch'], ['A', 'kListen'], ['?', 'kHelp'], [(/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘' : 'Ctrl') + ' · K', 'kCmd'], ['Esc', 'kClose']];
 function renderKeys() { $('keys-list').innerHTML = KEYS.map(([k, d]) => `<div><dt>${k.split(' · ').map(x => '<kbd>' + esc(x) + '</kbd>').join('')}</dt><dd>${esc(t(d))}</dd></div>`).join(''); }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('dark-screen').classList.contains('active')) { darkScreen(false); return; }
     const o = topOverlay(); if (!o) return;
-    if (o.id === 'driving-mode') toggleDrivingMode(); else if (o.id === 'tour-overlay') closeTour(); else closeOverlay(o.id);
+    if (o.id === 'driving-mode') toggleDrivingMode(); else closeAny(o);
     return;
   }
   if (e.key === 'Tab') {   // keep focus inside the open dialog
@@ -759,7 +765,7 @@ if ('IntersectionObserver' in window) new IntersectionObserver(es => { heroVisib
 if ('IntersectionObserver' in window) new IntersectionObserver(es => { $('tab-list').classList.toggle('tab-on', es[0].isIntersecting && !heroVisible); }, { threshold: 0 }).observe($('list-section'));
 function updateMini() {
   const item = currentItem(), show = !!item && !heroVisible && !document.querySelector('.overlay.active');
-  $('mini').classList.toggle('show', show); if (!show) return;
+  $('mini').classList.toggle('show', show); $('mini').inert = !show; if (!show) return;
   const cur = curTime(), dur = curDur();
   if ($('mini-img').dataset.id !== item.id) { $('mini-img').src = thumb(item.id); $('mini-img').dataset.id = item.id; }
   $('mini-title').textContent = item.title;
@@ -1127,6 +1133,7 @@ function ringSvg(frac) {
 }
 function renderMyWeek() {
   const mins = weekMinutes(), goal = appState.goal;
+  renderYearCta();
   $('greeting').textContent = greeting();
   $('myweek-title').textContent = goal && mins >= goal ? t('weekDone') : !mins ? t('weekStart') : goal ? t('weekGoal', { a: mins, b: goal }) : t('weekNoGoal', { a: mins });
   $('myweek-ring').innerHTML = ringSvg(goal ? mins / goal : 0) + `<div class="ring-c"><b class="num">${mins}</b><small>${esc(goal ? '/ ' + goal : t('minShort'))}</small></div>`;
@@ -1195,7 +1202,275 @@ function netUI(first) {
 }
 window.addEventListener('online', () => netUI()); window.addEventListener('offline', () => netUI());
 
+// ---------- Topic collections: shelves that sort themselves ----------
+const COLLECTIONS = [
+  { id: 'shabbos', icon: 'flame', kw: ['shabbos', 'shabbat', 'shabbes', 'muktz', 'eruv', 'melach', 'blech', 'hot plate', 'warming tray', 'kiddush', 'havdal', 'שבת', 'מוקצה', 'עירוב', 'מלאכ', 'קידוש', 'הבדלה'] },
+  { id: 'yomtov', icon: 'star', kw: ['yom tov', 'chanuk', 'hanuk', 'purim', 'pesach', 'passover', 'matz', 'sukk', 'shavuos', 'shavuot', 'rosh hashan', 'yom kippur', 'sefir', 'three weeks', 'tisha', 'fast day', 'יום טוב', 'חנוכ', 'פורים', 'פסח', 'מצה', 'סוכ', 'שבועות', 'ראש השנה', 'יום כיפור', 'ספירה', 'תשעה באב', 'תענית'] },
+  { id: 'kashrus', icon: 'check-circle', kw: ['kashrus', 'kashrut', 'kosher', 'fleish', 'milchig', 'meat', 'dairy', 'bishul', 'tevilas', 'toivel', 'microwave', 'כשרות', 'כשר', 'בשר', 'חלב', 'בישול', 'טבילת כלים'] },
+  { id: 'brachos', icon: 'sparkle', kw: ['bracha', 'brachos', 'berach', 'bentch', 'hamotzi', 'shehakol', 'ברכ', 'המוציא', 'שהכל'] },
+  { id: 'tefillah', icon: 'clock', kw: ['tefill', 'tefila', 'daven', 'minyan', 'tzibbur', 'kaddish', 'shema', ' shul ', ' shuls ', 'תפיל', 'מנין', 'מניין', 'קדיש', 'קריאת שמע', 'בית כנסת'] },
+  { id: 'business', icon: 'target', kw: ['business', 'money', 'loan', 'ribbis', ' ribis', 'lost object', 'aveid', 'workplace', 'employ', 'borrow', 'choshen', 'damage', 'ממון', 'הלוא', 'ריבית', 'אביד', 'נזק', 'עסק'] },
+  { id: 'family', icon: 'heart', kw: ['parent', 'kibud', 'kibbud', 'child', 'marri', 'shalom bayis', 'chinuch', 'family', 'wedding', 'הורים', 'כיבוד', 'ילד', 'נישוא', 'שלום בית', 'חינוך', 'משפחה'] },
+  { id: 'middos', icon: 'quote', kw: ['lashon hara', 'middos', 'midos', ' anger', 'honest', ' emes ', 'chessed', 'chesed', 'tzedak', 'לשון הרע', 'מידות', 'כעס', 'חסד', 'צדקה'] },
+  { id: 'home', icon: 'home', kw: ['mezuz', 'neighbor', ' house', ' home ', 'מזוז', 'שכנ'] }
+];
+const colCache = new Map();
+function collectionsOf(item) {
+  if (colCache.has(item.id)) return colCache.get(item.id);
+  const hay = ' ' + norm(item.title + ' ' + parseChapters(item.desc).map(c => c.label).join(' ')) + ' ';
+  const out = COLLECTIONS.filter(c => c.kw.some(k => hay.includes((k[0] === ' ' ? ' ' : '') + norm(k) + (k.endsWith(' ') ? ' ' : '')))).map(c => c.id);
+  colCache.set(item.id, out); return out;
+}
+function renderTopicChips() {
+  const box = $('topic-chips'); if (!box) return;
+  const counts = {}; appState.allData.forEach(d => collectionsOf(d).forEach(id => { counts[id] = (counts[id] || 0) + 1; }));
+  const shown = COLLECTIONS.filter(c => counts[c.id]).sort((a, b) => counts[b.id] - counts[a.id]);
+  if (appState.topic && !counts[appState.topic]) appState.topic = '';
+  box.hidden = shown.length < 2;
+  box.innerHTML = shown.map(c => `<button class="tchip${appState.topic === c.id ? ' on' : ''}" aria-pressed="${appState.topic === c.id}" onclick="setTopic('${c.id}')">${ic(c.icon)}<span>${esc(t('col_' + c.id))}</span><b class="num">${counts[c.id]}</b></button>`).join('');
+}
+function setTopic(id) { appState.topic = appState.topic === id ? '' : id; buzz(); renderList(); }
+
+// ---------- Command palette: one box for everything ----------
+const cmd = { sel: 0, rows: [] };
+function cmdActions() {
+  const dark = document.body.classList.contains('dark-mode'), he = lang() === 'he', has = !!appState.currentId;
+  return [
+    has && { icon: appState.playing ? 'pause' : 'play', label: t(appState.playing ? 'pause' : 'play'), kw: 'play pause ניגון השהיה', run: togglePlay },
+    has && { icon: 'headphones', label: t('audioMode'), kw: 'listen audio car האזנה רכב שמע', run: () => { if (!$('driving-mode').classList.contains('active')) toggleDrivingMode(); } },
+    { icon: 'stats', label: t('stats'), kw: 'my learning stats streak הלימוד שלי סטטיסטיקה רצף', run: openStats },
+    { icon: 'sparkle', label: t('yearTitle', { y: yearNow() }), kw: 'year wrapped review summary שנה סיכום', run: () => openYear() },
+    { icon: 'note', label: t('myNotes'), kw: 'notes הערות', run: openNotesLib },
+    { icon: 'moon', label: t(dark ? 'cmdLight' : 'cmdDark'), kw: 'theme dark light night ערכת כהה בהיר לילה', run: () => setTheme(dark ? 'light' : 'dark', true) },
+    { icon: 'globe', label: he ? 'English' : 'עברית', kw: 'language english hebrew שפה אנגלית עברית', run: () => setLang(he ? 'en' : 'he') },
+    { icon: 'shuffle', label: t('surprise'), kw: 'surprise random הפתיעו אקראי', run: surprise },
+    has && { icon: 'share', label: t('share'), kw: 'share link whatsapp שיתוף קישור וואטסאפ', run: () => shareLink(true) },
+    { icon: 'printer', label: t('printAll'), kw: 'print הדפסה', run: printAllNotes },
+    { icon: 'keyboard', label: t('keysTitle'), kw: 'keyboard shortcuts keys מקלדת קיצורים', run: () => openOverlay('keys-overlay') },
+    { icon: 'gear', label: t('settings'), kw: 'settings options הגדרות', run: openMore }
+  ].filter(Boolean);
+}
+function cmdBuild(q) {
+  const terms = norm(q).split(' ').filter(Boolean), rows = [], all = appState.allData;
+  const has = s => terms.every(x => s.includes(x));
+  const go = (id, o) => () => openShiur(id, Object.assign({ scroll: true }, o));
+  if (!terms.length) {
+    const c = continueTarget() || (appState.currentId ? null : all.find(d => inProgress(d.id)));
+    if (c) rows.push({ group: t('continueEyebrow'), icon: 'replay', label: c.title, sub: eyebrowFor(c, true), hint: fmtTime(appState.progress[c.id] || 0), run: go(c.id) });
+    const nw = all[0]; if (nw && nw.id !== appState.currentId) rows.push({ group: t('cmdNewest'), icon: 'play', label: nw.title, sub: eyebrowFor(nw, true) + ' · ' + fmtDate(nw.pubDate), run: go(nw.id) });
+    cmdActions().forEach(a => rows.push(Object.assign({ group: t('cmdActions') }, a)));
+    return rows;
+  }
+  let n = 0;
+  for (const d of all) {
+    for (const c of parseChapters(d.desc)) {
+      if (n >= 6) break;
+      if (has(norm(c.label))) { rows.push({ group: t('cmdTopics'), icon: 'clock', label: c.label, hl: true, sub: d.title, hint: fmtTime(c.t), run: go(d.id, { time: c.t }) }); n++; }
+    }
+  }
+  n = 0;
+  for (const d of all) {
+    if (n >= 6) break;
+    if (has(norm(d.title + ' ' + fmtDate(d.pubDate) + ' ' + hebDate(d.pubDate) + ' ' + hebDate(d.pubDate, 'he') + ' ' + shiurNo(d.id)))) { rows.push({ group: t('cmdShiurim'), icon: appState.completed.has(d.id) ? 'check-circle' : 'play', label: d.title, hl: true, sub: eyebrowFor(d, true) + ' · ' + fmtDate(d.pubDate), run: go(d.id) }); n++; }
+  }
+  n = 0;
+  for (const d of all) {
+    const note = appState.notes[d.id];
+    if (n >= 3 || !note) continue;
+    if (has(norm(note))) { rows.push({ group: t('cmdNotes'), icon: 'pencil', label: d.title, subHtml: snippet(note, terms), run: () => { openShiur(d.id, { scroll: true, autoplay: false }); setTab('notes'); } }); n++; }
+  }
+  const counts = {}; all.forEach(d => collectionsOf(d).forEach(id => { counts[id] = (counts[id] || 0) + 1; }));
+  COLLECTIONS.filter(c => counts[c.id] && (has(norm(t('col_' + c.id))) || terms.every(x => x.length > 2 && c.kw.some(k => norm(k).startsWith(x) || x.startsWith(norm(k)))))).slice(0, 3)
+    .forEach(c => rows.push({ group: t('colLabel'), icon: c.icon, label: t('col_' + c.id), sub: t('colCount', { n: counts[c.id] }), run: () => { appState.topic = c.id; renderList(); goList(); } }));
+  cmdActions().filter(a => has(norm(a.label + ' ' + a.kw))).slice(0, 5).forEach(a => rows.push(Object.assign({ group: t('cmdActions') }, a)));
+  return rows;
+}
+function cmdRender() {
+  const q = $('cmd-input').value, terms = norm(q).split(' ').filter(Boolean);
+  cmd.rows = cmdBuild(q); cmd.sel = Math.min(cmd.sel, Math.max(0, cmd.rows.length - 1));
+  let last = '', html = '';
+  cmd.rows.forEach((r, i) => {
+    if (r.group !== last) { last = r.group; html += `<div class="cmd-group" role="presentation">${esc(r.group)}</div>`; }
+    html += `<div class="cmd-row${i === cmd.sel ? ' sel' : ''}" role="option" id="cmd-o${i}" aria-selected="${i === cmd.sel}" data-i="${i}">` +
+      `<span class="cmd-ic">${ic(r.icon)}</span><span class="cmd-txt"><b><bdi>${r.hl ? hl(r.label, terms) : esc(r.label)}</bdi></b>` +
+      (r.subHtml ? `<small><bdi>${r.subHtml}</bdi></small>` : r.sub ? `<small><bdi>${esc(r.sub)}</bdi></small>` : '') + `</span>` +
+      (r.hint ? `<span class="cmd-hint num">${esc(r.hint)}</span>` : '') + `</div>`;
+  });
+  $('cmd-list').innerHTML = html || `<div class="cmd-empty">${ic('search')}${esc(t('noResults'))}</div>`;
+  $('cmd-input').setAttribute('aria-activedescendant', cmd.rows.length ? 'cmd-o' + cmd.sel : '');
+}
+function cmdMove(d) {
+  if (!cmd.rows.length) return;
+  cmd.sel = (cmd.sel + d + cmd.rows.length) % cmd.rows.length;
+  document.querySelectorAll('#cmd-list .cmd-row').forEach(r => { const on = +r.dataset.i === cmd.sel; r.classList.toggle('sel', on); r.setAttribute('aria-selected', on); });
+  $('cmd-input').setAttribute('aria-activedescendant', 'cmd-o' + cmd.sel);
+  const el = $('cmd-o' + cmd.sel); if (el) el.scrollIntoView({ block: 'nearest' });
+}
+function cmdRun(i) { const r = cmd.rows[i]; if (!r) return; closeOverlay('cmdk-overlay'); setTimeout(r.run, 30); }
+function openCmd() { if ($('cmdk-overlay').classList.contains('active')) return; $('cmd-input').value = ''; cmd.sel = 0; cmdRender(); openOverlay('cmdk-overlay'); }
+$('cmd-input').addEventListener('input', () => { cmd.sel = 0; cmdRender(); });
+$('cmd-input').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown') { e.preventDefault(); cmdMove(1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); cmdMove(-1); }
+  else if (e.key === 'Enter') { e.preventDefault(); cmdRun(cmd.sel); }
+});
+$('cmd-list').addEventListener('click', e => { const r = e.target.closest('.cmd-row'); if (r) cmdRun(+r.dataset.i); });
+$('cmd-list').addEventListener('mousemove', e => { const r = e.target.closest('.cmd-row'); if (r && +r.dataset.i !== cmd.sel) cmdMove(+r.dataset.i - cmd.sel); });
+document.addEventListener('keydown', e => {
+  if ((e.metaKey || e.ctrlKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); $('cmdk-overlay').classList.contains('active') ? closeOverlay('cmdk-overlay') : openCmd(); }
+});
+
+// ---------- My year in learning: a story, then a picture to share ----------
+function yearNow() { const d = new Date(); return d.getMonth() === 0 && d.getDate() <= 20 ? d.getFullYear() - 1 : d.getFullYear(); }
+function yearData(y) {
+  const days = appState.stats.days, keys = Object.keys(days).filter(k => k.startsWith(y + '-') && days[k] > 0).sort();
+  const wd = [0, 0, 0, 0, 0, 0, 0], mo = Array(12).fill(0); let sec = 0, best = 0, run = 0, prev = null;
+  keys.forEach(k => {
+    const s = days[k], d = new Date(k + 'T12:00:00'); sec += s; wd[d.getDay()] += s; mo[d.getMonth()] += s;
+    run = prev && Math.round((d - prev) / 864e5) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d;
+  });
+  const touched = appState.allData.filter(d => appState.completed.has(d.id) || (appState.progress[d.id] || 0) > 120);
+  const cc = {}; touched.forEach(d => collectionsOf(d).forEach(c => { cc[c] = (cc[c] || 0) + 1; }));
+  const top = Object.keys(cc).sort((a, b) => cc[b] - cc[a])[0] || '';
+  const minutes = Math.round(sec / 60);
+  return {
+    y, minutes, hours: sec / 3600, days: keys.length, streak: best, first: keys[0] || '',
+    weekday: sec ? wd.indexOf(Math.max(...wd)) : -1, wd, month: sec ? mo.indexOf(Math.max(...mo)) : -1,
+    completed: appState.completed.size, notes: Object.keys(appState.notes).filter(k => (appState.notes[k] || '').trim()).length,
+    saved: appState.favorites.size, top
+  };
+}
+const yr = { i: 0, timer: null, data: null, n: 5 };
+const hoursLabel = h => h >= 10 ? String(Math.round(h)) : h >= 1 ? h.toFixed(1) : String(Math.round(h * 60));
+function weekdayName(i, form) { const d = new Date(2024, 0, 7 + i); return new Intl.DateTimeFormat(lang() === 'he' ? 'he-IL' : 'en-US', { weekday: form || 'long' }).format(d); }
+function monthName(i) { return new Intl.DateTimeFormat(lang() === 'he' ? 'he-IL' : 'en-US', { month: 'long' }).format(new Date(2024, i, 1)); }
+function yearSlides(D) {
+  const hrs = D.hours >= 1, mx = Math.max(1, ...D.wd);
+  const bars = D.wd.map((s, i) => `<div class="yb${i === D.weekday ? ' top' : ''}"><i style="--h:${Math.max(4, s / mx * 100)}%"></i><span>${esc(weekdayName(i, 'narrow'))}</span></div>`).join('');
+  const col = D.top ? COLLECTIONS.find(c => c.id === D.top) : null;
+  return [
+    `<div class="ys-eyebrow">${esc(t('appName'))}</div><div class="ys-year num">${D.y}</div><h2 class="ys-h">${esc(t('yearIntro'))}</h2><p class="ys-p">${esc(t('yearIntroSub'))}</p>`,
+    D.minutes ? `<div class="ys-eyebrow">${esc(t('yearTimeEyebrow'))}</div><div class="ys-big num" data-count="${hrs ? hoursLabel(D.hours) : D.minutes}">0</div><h2 class="ys-h">${esc(t(hrs ? 'yearHours' : 'yearMinutes'))}</h2><p class="ys-p">${esc(t('yearDays', { n: D.days }))}</p>`
+      : `<div class="ys-eyebrow">${esc(t('yearTimeEyebrow'))}</div><h2 class="ys-h">${esc(t('yearStart'))}</h2><p class="ys-p">${esc(t('yearStartSub'))}</p>`,
+    D.minutes ? `<div class="ys-eyebrow">${esc(t('yearRhythm'))}</div><div class="ys-big num" data-count="${D.streak}">0</div><h2 class="ys-h">${esc(t('yearStreak'))}</h2><div class="ybars" dir="ltr">${bars}</div><p class="ys-p">${esc(t('yearWeekday', { d: weekdayName(D.weekday) }))}${D.month >= 0 ? '<br>' + esc(t('yearMonth', { m: monthName(D.month) })) : ''}</p>`
+      : `<div class="ys-eyebrow">${esc(t('yearRhythm'))}</div><h2 class="ys-h">${esc(t('yearRhythmEmpty'))}</h2>`,
+    `<div class="ys-eyebrow">${esc(t('yearShelf'))}</div>` + (col ? `<div class="ys-ic">${ic(col.icon)}</div><h2 class="ys-h">${esc(t('col_' + col.id))}</h2><p class="ys-p">${esc(t('yearTopTopic'))}</p>` : `<div class="ys-ic">${ic('sparkle')}</div><h2 class="ys-h">${esc(t('yearShelfEmpty'))}</h2>`) +
+      `<div class="ys-trio"><div><b class="num" data-count="${D.completed}">0</b><span>${esc(t('completed'))}</span></div><div><b class="num" data-count="${D.notes}">0</b><span>${esc(t('yearNotes'))}</span></div><div><b class="num" data-count="${D.saved}">0</b><span>${esc(t('saved'))}</span></div></div>`,
+    `<div class="ys-card" id="ys-card"><canvas id="year-canvas" width="1080" height="1920" role="img" aria-label="${esc(t('yearTitle', { y: D.y }))}"></canvas></div><div class="ys-actions"><button class="btn btn-gold" onclick="shareYear()">${ic('share')}<span>${esc(t('share'))}</span></button><button class="btn" onclick="saveYear()">${ic('download')}<span>${esc(t('download'))}</span></button></div>`
+  ];
+}
+function openYear() {
+  yr.data = yearData(yearNow()); const S = yearSlides(yr.data); yr.n = S.length;
+  $('year-bars').innerHTML = S.map(() => '<i><b></b></i>').join('');
+  $('year-slides').innerHTML = S.map((h, i) => `<section class="ys" data-i="${i}" aria-hidden="true">${h}</section>`).join('');
+  $('year-overlay').setAttribute('aria-label', t('yearTitle', { y: yr.data.y }));
+  openOverlay('year-overlay'); yearGo(0);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawYear); else drawYear();
+}
+function closeYear() { clearTimeout(yr.timer); closeOverlay('year-overlay'); }
+function yearGo(i) {
+  clearTimeout(yr.timer); yr.i = Math.max(0, Math.min(yr.n - 1, i));
+  document.querySelectorAll('#year-slides .ys').forEach(s => { const on = +s.dataset.i === yr.i; s.classList.toggle('on', on); s.setAttribute('aria-hidden', !on); });
+  document.querySelectorAll('#year-bars i').forEach((b, k) => { b.className = k < yr.i ? 'done' : k === yr.i ? 'now' : ''; });
+  const cur = document.querySelector('#year-slides .ys.on');
+  cur.querySelectorAll('[data-count]').forEach(countUp);
+  $('year-live').textContent = cur.innerText.replace(/\s+/g, ' ').slice(0, 220);
+  if (yr.i < yr.n - 1 && !reduceMotion()) yr.timer = setTimeout(() => yearGo(yr.i + 1), 6500);
+  else document.querySelectorAll('#year-bars i.now').forEach(b => b.classList.add('held'));
+}
+function countUp(el) {
+  const target = el.dataset.count, n = parseFloat(target), dec = target.includes('.') ? 1 : 0;
+  if (reduceMotion() || !n) { el.textContent = target; return; }
+  const t0 = performance.now(), dur = 1100;
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = (n * e).toFixed(dec); if (p < 1) requestAnimationFrame(step); else el.textContent = target; };
+  requestAnimationFrame(step);
+}
+$('year-overlay').addEventListener('click', e => {
+  if (e.target.closest('button, a, canvas')) return;
+  const r = $('year-overlay').getBoundingClientRect(), left = e.clientX < r.left + r.width * 0.35, back = lang() === 'he' ? !left : left;
+  yearGo(yr.i + (back ? -1 : 1));
+});
+document.addEventListener('keydown', e => {
+  if (!$('year-overlay').classList.contains('active')) return;
+  const fwd = lang() === 'he' ? 'ArrowLeft' : 'ArrowRight', bk = lang() === 'he' ? 'ArrowRight' : 'ArrowLeft';
+  if (e.key === fwd) { e.preventDefault(); yearGo(yr.i + 1); } else if (e.key === bk) { e.preventDefault(); yearGo(yr.i - 1); }
+}, true);
+const yrLogo = new Image(); yrLogo.src = 'icon-192.png'; yrLogo.onload = () => { if ($('year-overlay').classList.contains('active')) drawYear(); };
+function drawYear() {
+  const cv = $('year-canvas'); if (!cv || !yr.data) return;
+  const D = yr.data, ctx = cv.getContext('2d'), W = 1080, H = 1920, he = lang() === 'he', serif = '"Frank Ruhl Libre", Georgia, serif', sans = he ? 'Heebo, Arial, sans-serif' : 'Inter, Arial, sans-serif';
+  ctx.direction = he ? 'rtl' : 'ltr'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  let g = ctx.createRadialGradient(W * 0.2, 0, 50, W * 0.4, H * 0.3, H); g.addColorStop(0, '#16607a'); g.addColorStop(0.45, '#082a35'); g.addColorStop(1, '#03141a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const foil = (x0, x1) => { const f = ctx.createLinearGradient(x0, 0, x1, 0); f.addColorStop(0, '#a97d2e'); f.addColorStop(0.3, '#dcb768'); f.addColorStop(0.5, '#f6e6b4'); f.addColorStop(0.7, '#dcb768'); f.addColorStop(1, '#a97d2e'); return f; };
+  ctx.strokeStyle = 'rgba(220,183,104,.5)'; ctx.lineWidth = 2; roundRect(ctx, 48, 48, W - 96, H - 96, 34); ctx.stroke();
+  ctx.strokeStyle = 'rgba(220,183,104,.18)'; roundRect(ctx, 64, 64, W - 128, H - 128, 26); ctx.stroke();
+  ctx.save(); ctx.strokeStyle = 'rgba(220,183,104,.22)'; ctx.lineWidth = 2;
+  for (let r = 0; r < 5; r++) { ctx.beginPath(); for (let x = 0; x <= W; x += 10) { const y = H - 330 + r * 44 + Math.sin(x / 60) * 10; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.globalAlpha = 1 - r * 0.17; ctx.stroke(); }
+  ctx.restore();
+  if (yrLogo.complete && yrLogo.naturalWidth) {
+    ctx.save(); ctx.beginPath(); ctx.arc(W / 2, 196, 74, 0, Math.PI * 2); ctx.fillStyle = foil(W / 2 - 74, W / 2 + 74); ctx.fill();
+    ctx.beginPath(); ctx.arc(W / 2, 196, 66, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.clip();
+    ctx.drawImage(yrLogo, W / 2 - 60, 136, 120, 120); ctx.restore();
+  }
+  ctx.fillStyle = '#dcb768'; ctx.font = `600 32px ${sans}`; spaced(ctx, t('appName').toUpperCase(), W / 2, 335, he ? 0 : 8);
+  ctx.fillStyle = foil(W / 2 - 260, W / 2 + 260); ctx.font = `700 220px ${serif}`; ctx.fillText(String(D.y), W / 2, 545);
+  ctx.fillStyle = '#f6f0e2'; ctx.font = `700 68px ${serif}`; ctx.fillText(t('yearCardTitle'), W / 2, 650);
+  const stats = [[D.minutes >= 60 ? hoursLabel(D.hours) : String(D.minutes), t(D.minutes >= 60 ? 'yearHours' : 'yearMinutes')], [String(D.days), t('yearDaysShort')], [String(D.streak), t('yearStreakShort')], [String(D.completed), t('completedShort')]];
+  stats.forEach((s, i) => {
+    const cx = (i % 2 === 1) !== he ? W * 0.72 : W * 0.28, cy = 870 + Math.floor(i / 2) * 320;
+    ctx.fillStyle = 'rgba(255,255,255,.05)'; roundRect(ctx, cx - 210, cy - 150, 420, 280, 28); ctx.fill();
+    ctx.strokeStyle = 'rgba(220,183,104,.35)'; ctx.lineWidth = 2; roundRect(ctx, cx - 210, cy - 150, 420, 280, 28); ctx.stroke();
+    ctx.fillStyle = foil(cx - 140, cx + 140); ctx.font = `700 120px ${serif}`; ctx.fillText(s[0], cx, cy + 20);
+    ctx.fillStyle = '#b9cdd2'; ctx.font = `500 34px ${sans}`; ctx.fillText(s[1], cx, cy + 82);
+  });
+  ctx.fillStyle = '#f6e6b4'; ctx.font = `500 40px ${sans}`;
+  const lines = [];
+  if (D.weekday >= 0) lines.push(t('yearWeekday', { d: weekdayName(D.weekday) }));
+  if (D.top) lines.push(t('yearTopLine', { c: t('col_' + D.top) }));
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, 1420 + i * 62));
+  ctx.fillStyle = '#8fb0b9'; ctx.font = `500 30px ${sans}`; ctx.fillText(t('appSub'), W / 2, H - 150);
+  ctx.fillStyle = '#dcb768'; ctx.font = `600 30px ${sans}`; ctx.fillText('office212.github.io/rabbi_zish_kohn', W / 2, H - 104);
+}
+function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+const yearBlob = () => new Promise(res => { drawYear(); $('year-canvas').toBlob(res, 'image/png'); });
+async function saveYear() {
+  const b = await yearBlob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'my-year-of-learning-' + yr.data.y + '.png'; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000); showToast(t('imgSaved'));
+}
+async function shareYear() {
+  const b = await yearBlob(), f = new File([b], 'my-year-of-learning-' + yr.data.y + '.png', { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: t('yearShareText', { y: yr.data.y }) + ' ' + getFullUrl() }); } catch (e) {} }
+  else saveYear();
+}
+function renderYearCta() {
+  if ($('year-btn-t')) $('year-btn-t').textContent = t('yearTitle', { y: yearNow() });
+  const d = new Date(), on = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 20), el = $('year-cta');
+  if (!el) return; el.hidden = !on || !Object.keys(appState.stats.days).length;
+  el.querySelector('span').textContent = t('yearCta', { y: yearNow() });
+}
+
+// ---------- Bottom sheets that follow the finger ----------
+const sheetMq = matchMedia('(max-width: 680px)');
+function closeAny(o) { if (o.id === 'tour-overlay') closeTour(); else if (o.id === 'year-overlay') closeYear(); else closeOverlay(o.id); }
+document.querySelectorAll('.overlay > .modal').forEach(m => {
+  const grip = document.createElement('div'); grip.className = 'grip'; grip.setAttribute('aria-hidden', 'true'); m.prepend(grip);
+  let y0 = 0, t0 = 0, dy = 0, on = false;
+  grip.addEventListener('pointerdown', e => { if (!sheetMq.matches) return; on = true; y0 = e.clientY; t0 = performance.now(); dy = 0; grip.setPointerCapture(e.pointerId); m.style.transition = 'none'; m.style.animation = 'none'; });
+  grip.addEventListener('pointermove', e => { if (!on) return; dy = Math.max(0, e.clientY - y0); m.style.transform = `translateY(${dy}px)`; m.parentElement.style.setProperty('--sheet-dim', String(Math.max(0.15, 1 - dy / 500))); });
+  const end = () => {
+    if (!on) return; on = false; const v = dy / Math.max(1, performance.now() - t0), o = m.parentElement;
+    if (dy > 110 || (v > 0.55 && dy > 24)) {
+      m.style.transition = 'transform .22s cubic-bezier(.4,0,1,1)'; m.style.transform = 'translateY(105%)';
+      setTimeout(() => { closeAny(o); m.style.transition = m.style.transform = m.style.animation = ''; o.style.removeProperty('--sheet-dim'); }, 210);
+    } else { m.style.transition = 'transform .32s cubic-bezier(.2,.9,.25,1.15)'; m.style.transform = ''; o.style.removeProperty('--sheet-dim'); setTimeout(() => { m.style.transition = m.style.animation = ''; }, 330); }
+  };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+});
+
+function nameFrame() { const f = document.getElementById('player-placeholder'), it = currentItem(); if (f && f.tagName === 'IFRAME') f.title = 'YouTube' + (it ? ' — ' + it.title : ''); }
 // ---------- Boot ----------
+if (/Mac|iPhone|iPad/.test(navigator.platform)) $('cmd-kbd').textContent = '⌘K';
 let restoring = false;
 function persist() { if (restoring) return; clearTimeout(noteTimer); if (appState.currentId && $('notes-input').value !== (appState.notes[appState.currentId] || '')) saveNotesNow(); else appState.save(); }
 window.addEventListener('pagehide', persist);
